@@ -159,6 +159,10 @@
   .docs-sidebar-toggle:active, .docs-nav-link:active .docs-nav-pill { transform: none; }
 }
 
+.docs-friends { margin: 0; padding: 16px 24px; color: var(--muted-foreground); font-size: 12px; text-align: center; }
+.docs-friends a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.docs-friends a:hover { color: var(--foreground); }
+
 @media (width < 1280px) {
   .docs-document .nextra-toc { display: none; }
 }

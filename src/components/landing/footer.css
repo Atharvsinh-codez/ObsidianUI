@@ -60,7 +60,7 @@
 
 .site-footer-columns {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: start;
   gap: 2rem;
 }
@@ -120,7 +120,7 @@
   mask-image: linear-gradient(to bottom, transparent 0%, transparent 8%, rgb(0 0 0 / 0.2) 35%, rgb(0 0 0 / 0.7) 70%, black 100%);
 }
 
-/* Below this width five columns no longer fit beside the brand, so the brand moves above them. */
+/* Below this width six columns no longer fit beside the brand, so the brand moves above them. */
 @media (max-width: 1240px) {
   .site-footer-main { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
 }
