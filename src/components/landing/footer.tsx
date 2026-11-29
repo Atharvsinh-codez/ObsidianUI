@@ -4,6 +4,7 @@ import { r2 } from "@/lib/r2";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { friendLinks } from "@/lib/friend-links";
 import "./footer.css";
 
 const repository = "https://github.com/Atharvsinh-codez/ObsidianUI";
@@ -42,6 +43,10 @@ const columns = [
       { title: "Installation", href: "/docs/installation" },
       { title: "CLI", href: "/docs/cli" },
     ],
+  },
+  {
+    title: "Friends",
+    links: friendLinks,
   },
   {
     title: "Legal",
@@ -83,13 +88,15 @@ export default function Footer() {
                 <ul>
                   {column.links.map(link => {
                     const external = link.href.startsWith("https://");
+                    // Partner links keep the referrer so the partner site can see the visit came from here.
+                    const friend = column.title === "Friends";
                     return (
                       <li key={link.title}>
                         <Link
                           href={link.href}
                           prefetch={false}
                           target={external ? "_blank" : undefined}
-                          rel={external ? "noopener noreferrer" : undefined}
+                          rel={friend ? "noopener" : external ? "noopener noreferrer" : undefined}
                         >
                           {link.title}
                         </Link>
