@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "obsidianui",
+  // Pinned so a login to another Cloudflare account cannot deploy there by mistake.
+  "account_id": "718f09f49e6405525df638041e6bef70",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
