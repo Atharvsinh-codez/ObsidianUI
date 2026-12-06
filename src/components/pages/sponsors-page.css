@@ -120,6 +120,12 @@
 .obsidianui-sponsor-platform-slot:last-child .obsidianui-sponsor-platform-card { border-radius: 0 32px 32px 0; }
 .obsidianui-sponsor-platform-card > .obsidianui-sponsor-vercel-logo { width: min(100%, 261px); }
 .obsidianui-sponsor-platform-card > span:last-child { position: relative; top: .5rem; color: var(--muted-foreground); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.obsidianui-sponsor-platform-card .obsidianui-sponsor-winfloat-logo { display: inline-flex; align-items: center; gap: .75rem; color: inherit; font-size: 3rem; font-weight: 600; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+.obsidianui-sponsor-platform-card .obsidianui-sponsor-winfloat-logo > img { display: block; width: 3.625rem; height: 3.625rem; flex-shrink: 0; border-radius: 22%; }
+@media (max-width: 639px) {
+  .obsidianui-sponsor-platform-card .obsidianui-sponsor-winfloat-logo { font-size: 2.25rem; gap: .5rem; }
+  .obsidianui-sponsor-platform-card .obsidianui-sponsor-winfloat-logo > img { width: 2.75rem; height: 2.75rem; }
+}
 .obsidianui-sponsor-platform-footer { display: flex; justify-content: flex-start; align-items: center; margin-top: 1rem; }
 .obsidianui-sponsor-install-wrapper { position: relative; display: inline-flex; align-items: center; justify-content: center; }
 .obsidianui-sponsor-platform-install-btn {

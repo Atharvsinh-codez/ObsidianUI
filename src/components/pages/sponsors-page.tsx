@@ -7,6 +7,7 @@ import Link from "next/link";
 import { RaisedButton } from "@/components/ui/raised-button";
 import { CLICommand } from "@/components/docs/cli-command";
 import { HeroSponsorPill } from "@/components/landing/hero-sponsor-pill";
+import { WinFloatLogo } from "@/components/landing/platform-sponsors";
 import { sponsorContact, sponsorTiers, type SponsorTier } from "@/lib/sponsors";
 import "./sponsors-page.css";
 
@@ -14,6 +15,7 @@ const sponsorshipInquiry =
   `mailto:${sponsorContact.email}?subject=ObsidianUI%20sponsorship%20inquiry`;
 const platformLinks = {
   vercel: "http://vercel.com?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor",
+  winfloat: "https://winfloat.com?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor",
 };
 
 const tiers = sponsorTiers;
@@ -311,13 +313,19 @@ export default function SponsorsPage() {
       <section className="obsidianui-sponsor-container obsidianui-sponsor-platform">
         <div className="obsidianui-sponsor-group">
           <h2>Platform Sponsors</h2>
-          <span className="sr-only">Platform Partner - Vercel [ Hosting Sponsor ]</span>
+          <span className="sr-only">Platform Partners - Vercel [ Hosting Sponsor ] & WinFloat [ Productivity Sponsor ]</span>
           <p>Products that back ObsidianUI through their open-source programs.</p>
           <div className="obsidianui-sponsor-platform-grid">
             <div className="obsidianui-sponsor-platform-slot">
             <a className="obsidianui-sponsor-platform-card" href={platformLinks.vercel} target="_blank" rel="noreferrer" aria-label="Vercel — Hosting Sponsor">
               <VercelLogo />
               <span>Hosting Sponsor</span>
+            </a>
+            </div>
+            <div className="obsidianui-sponsor-platform-slot">
+            <a className="obsidianui-sponsor-platform-card" href={platformLinks.winfloat} target="_blank" rel="noopener" aria-label="WinFloat — Productivity Sponsor">
+              <WinFloatLogo />
+              <span>Productivity Sponsor</span>
             </a>
             </div>
           </div>
