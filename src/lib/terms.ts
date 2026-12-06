@@ -2,7 +2,7 @@ import { sponsorContact, sponsorTiers } from "./sponsors";
 
 const repository = "https://github.com/Atharvsinh-codez/ObsidianUI";
 
-export const termsUpdated = { iso: "2026-10-18", label: "October 18, 2026" } as const;
+export const termsUpdated = { iso: "2026-12-06", label: "December 6, 2026" } as const;
 
 /** Inline text supports **bold** and [label](href); the page and the Markdown export share it. */
 export type TermsBlock =
@@ -209,7 +209,7 @@ export const termsSections: readonly TermsSection[] = [
     title: "Intellectual property",
     blocks: [
       { type: "paragraph", text: "Apart from the open-source code covered by the MIT License, the Website’s design, the ObsidianUI name and logo, and our original Content belong to ObsidianUI. You may mention ObsidianUI by name to say that your project uses it, but you may not use the ObsidianUI name or logo in a way that suggests we endorse or are affiliated with you without our written permission." },
-      { type: "paragraph", text: "Names and logos of sponsors and partners, such as Vercel and Tracwell, belong to their owners and appear with their permission." },
+      { type: "paragraph", text: "Names and logos of sponsors and partners, such as Vercel, belong to their owners and appear with their permission." },
     ],
   },
   {
@@ -224,7 +224,7 @@ export const termsSections: readonly TermsSection[] = [
     id: "third-parties",
     title: "Third-party services and links",
     blocks: [
-      { type: "paragraph", text: "The Website relies on third-party services, including Vercel for hosting, Cloudflare for media delivery, Tracwell for analytics, Dodo Payments for checkout, and GitHub, X, and Telegram for code and communication. Each is governed by its own terms and policies, and we aren’t responsible for their availability or actions." },
+      { type: "paragraph", text: "The Website relies on third-party services, including Vercel for hosting, Cloudflare for media delivery, Dodo Payments for checkout, and GitHub, X, and Telegram for code and communication. Each is governed by its own terms and policies, and we aren’t responsible for their availability or actions." },
       { type: "paragraph", text: "Links to other websites, including sponsor links, are there for convenience. We don’t control those sites and aren’t responsible for their content or practices." },
     ],
   },
@@ -236,7 +236,7 @@ export const termsSections: readonly TermsSection[] = [
       {
         type: "list",
         items: [
-          "**Analytics.** Tracwell tells us which pages people use and which code they copy, in aggregate.",
+          "**Analytics.** Our analytics tell us which pages people use and which code they copy, in aggregate.",
           "**Sponsors.** Dodo Payments shares the details we need to manage your subscription, such as your name and email address. We also keep the Sponsor Materials you send us.",
           "**Messages.** If you email or DM us, we keep the conversation so we can reply and manage your sponsorship.",
         ],

@@ -4,10 +4,9 @@ Support ObsidianUI and help keep its open-source React components free for devel
 
 ## Platform sponsors
 
-Platform Partners - Vercel [ Hosting Sponsor ] & Tracwell [Analytics Sponsor ]
+Platform Partner - Vercel [ Hosting Sponsor ]
 
 - [Vercel](https://vercel.com): Hosting Sponsor through its open-source program.
-- [Tracwell](https://tracwell.app): Analytics Sponsor through its open-source program.
 
 ## Monthly sponsorship tiers
 
