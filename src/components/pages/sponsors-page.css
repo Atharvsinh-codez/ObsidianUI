@@ -8,8 +8,6 @@
 .dark .obsidianui-sponsor-hero::before { background-image: linear-gradient(90deg, rgb(255 255 255 / .1) 1px, transparent 1px); opacity: .03; }
 .obsidianui-sponsor-watermark { position: absolute; bottom: -10%; left: 50%; transform: translateX(-50%); pointer-events: none; color: var(--foreground); font-family: var(--font-inter), sans-serif; font-size: clamp(7rem, 18vw, 18.75rem); font-weight: 400; letter-spacing: -.075em; line-height: 1.15; white-space: nowrap; opacity: .1; filter: blur(2px); mask-image: linear-gradient(to bottom, transparent 0%, transparent 8%, rgb(0 0 0 / .2) 35%, rgb(0 0 0 / .7) 70%, black 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 8%, rgb(0 0 0 / .2) 35%, rgb(0 0 0 / .7) 70%, black 100%); user-select: none; }
 .obsidianui-sponsor-hero-content { position: relative; z-index: 1; display: flex; width: 100%; max-width: 72rem; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 2rem 1.5rem 10rem; text-align: center; }
-.obsidianui-sponsor-tracwell-logo { display: inline-flex; align-items: center; gap: .625rem; color: inherit; font-family: var(--font-inter), "Inter Fallback", sans-serif; font-size: 3rem; font-style: normal; font-weight: 600; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
-.obsidianui-sponsor-tracwell-logo > svg { display: block; width: 3.625rem; height: 3.625rem; flex-shrink: 0; }
 .obsidianui-sponsor-vercel-logo { display: block; width: 100%; height: auto; flex-shrink: 0; }
 .obsidianui-sponsor-hero h1 { margin: 0; font-family: var(--font-inter), sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 400; letter-spacing: -.055em; line-height: 1.1; }
 .obsidianui-sponsor-hero p { max-width: 36rem; margin: 0; color: var(--muted-foreground); font-family: var(--font-inter), sans-serif; font-size: 1.125rem; font-weight: 400; line-height: 1.6; text-wrap: balance; }
@@ -122,8 +120,6 @@
 .obsidianui-sponsor-platform-slot:last-child .obsidianui-sponsor-platform-card { border-radius: 0 32px 32px 0; }
 .obsidianui-sponsor-platform-card > .obsidianui-sponsor-vercel-logo { width: min(100%, 261px); }
 .obsidianui-sponsor-platform-card > span:last-child { position: relative; top: .5rem; color: var(--muted-foreground); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
-.obsidianui-sponsor-platform-card .obsidianui-sponsor-tracwell-logo { font-size: 3rem; }
-.obsidianui-sponsor-platform-card .obsidianui-sponsor-tracwell-logo > svg { width: 3.625rem; height: 3.625rem; }
 .obsidianui-sponsor-platform-footer { display: flex; justify-content: flex-start; align-items: center; margin-top: 1rem; }
 .obsidianui-sponsor-install-wrapper { position: relative; display: inline-flex; align-items: center; justify-content: center; }
 .obsidianui-sponsor-platform-install-btn {
@@ -290,6 +286,9 @@
   .obsidianui-sponsor-platform-slot:last-child::before { inset: 0 2rem auto; border-left: 0; border-top: 2px dotted #a1a1aa; }
   .obsidianui-sponsor-platform-slot:is(:hover, :focus-within) .obsidianui-sponsor-platform-card { border-radius: 32px; }
 }
+.obsidianui-sponsor-platform-slot:only-child { grid-column: 1 / -1; width: min(100%, 36rem); justify-self: center; --platform-shift: 0px; }
+.obsidianui-sponsor-platform-slot:only-child::before { content: none; }
+.obsidianui-sponsor-platform-slot:only-child .obsidianui-sponsor-platform-card { border-radius: 32px; }
 @media (prefers-reduced-motion: reduce) {
   .obsidianui-sponsor-platform-slot:is(:hover, :focus-within) .obsidianui-sponsor-platform-card,
   .obsidianui-sponsor-platform-install-btn,
@@ -314,7 +313,6 @@
 }
 @media (max-width: 767px) { .obsidianui-sponsor-hero-wrap { padding: 6px 6px 2rem; } .obsidianui-sponsor-hero { min-height: 550px; border-radius: 24px; } .obsidianui-sponsor-hero-content { padding-top: 2rem; padding-bottom: 12rem; } .obsidianui-sponsor-watermark { bottom: -10%; } }
 @media (max-width: 639px) { .obsidianui-sponsor-hero-content { gap: .75rem; padding-inline: 1rem; } .obsidianui-sponsor-hero p { font-size: 1rem; } .obsidianui-sponsor-watermark { bottom: -10%; } .obsidianui-sponsor-container { padding-inline: 1.25rem; } .obsidianui-sponsor-stat { padding: 2rem 1rem; } .obsidianui-sponsor-slot { width: 100%; } .obsidianui-sponsor-slot-diamond { height: 8rem; } .obsidianui-sponsor-section-heading p { font-size: 1rem; } }
-@media (max-width: 767px) { .obsidianui-sponsor-tracwell-logo { gap: .5rem; font-size: 2.1875rem; } .obsidianui-sponsor-tracwell-logo > svg { width: 2.6875rem; height: 2.6875rem; } }
 @media (max-width: 639px) {
   .obsidianui-sponsor-watermark {
     bottom: 1rem;

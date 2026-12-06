@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Geist, Inter_Tight, Pixelify_Sans, Playfair_Display, Six_Caps } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { TracwellAnalytics } from "@/components/providers/tracwell-analytics";
 import Footer from "@/components/landing/footer";
 import { ClickSpark } from "@/components/block/click-spark";
 import { SiteHeader } from "@/components/site/site-header";
@@ -213,7 +213,13 @@ export default function RootLayout({
           <SiteHeader />
           {children}
           <Footer />
-          <TracwellAnalytics />
+          <Script
+            async
+            src="https://analytics-c.athrix.me/oa.js"
+            data-key="oa_pk_-iuzpLyfU7HCB1eYfPkHF2mCkcCrmvix"
+            data-collector="https://analytics-c.athrix.me"
+            strategy="afterInteractive"
+          />
         </ThemeProvider>
       </body>
     </html>

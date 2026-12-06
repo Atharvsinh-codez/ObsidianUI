@@ -104,26 +104,6 @@
   letter-spacing: 0.08em;
 }
 
-.landing-platform-sponsor-card .obsidianui-sponsor-tracwell-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  color: inherit;
-  font-family: var(--font-inter), "Inter Fallback", sans-serif;
-  font-size: 3rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.landing-platform-sponsor-card .obsidianui-sponsor-tracwell-logo > svg {
-  display: block;
-  width: 3.625rem;
-  height: 3.625rem;
-  flex-shrink: 0;
-}
-
 .landing-platform-sponsor-slot:focus-within .landing-platform-sponsor-card {
   transform: translateX(var(--platform-shift)) scale(0.98);
   border-radius: 32px;
@@ -176,14 +156,19 @@
   .landing-platform-sponsor-slot:is(:hover, :focus-within) .landing-platform-sponsor-card {
     border-radius: 32px;
   }
+}
 
-  .landing-platform-sponsor-card .obsidianui-sponsor-tracwell-logo {
-    font-size: 2.25rem;
-    gap: 0.5rem;
-  }
+.landing-platform-sponsor-slot:only-child {
+  grid-column: 1 / -1;
+  width: min(100%, 36rem);
+  justify-self: center;
+  --platform-shift: 0px;
+}
 
-  .landing-platform-sponsor-card .obsidianui-sponsor-tracwell-logo > svg {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
+.landing-platform-sponsor-slot:only-child::before {
+  content: none;
+}
+
+.landing-platform-sponsor-slot:only-child .landing-platform-sponsor-card {
+  border-radius: 32px;
 }

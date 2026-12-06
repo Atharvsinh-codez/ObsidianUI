@@ -1,12 +1,20 @@
 'use client';
 
 import { Children, isValidElement, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import type { EventProperties } from 'tracwell';
-import { trackTracwellEvent } from '@/lib/tracwell';
+
+type EventProperties = Record<string, string | number | boolean | null | undefined>;
 
 export interface CopyOutcome {
     eventName: 'docs_page_copied' | 'install_command_copied' | 'source_code_copied';
     properties?: EventProperties;
+}
+
+type OpenAnalyticsWindow = Window & {
+    oa?: { track?: (eventName: string, properties?: EventProperties) => void };
+};
+
+function trackEvent(eventName: string, properties?: EventProperties) {
+    (window as OpenAnalyticsWindow).oa?.track?.(eventName, properties);
 }
 
 export function getCodeToCopy(children: ReactNode): string {
@@ -31,7 +39,7 @@ export function useCopy() {
         try {
             await navigator.clipboard.writeText(text);
             setStatus('Copied');
-            if (outcome) trackTracwellEvent(outcome.eventName, outcome.properties);
+            if (outcome) trackEvent(outcome.eventName, outcome.properties);
         } catch {
             setStatus('Unable to copy. Select and copy the text manually.');
         }

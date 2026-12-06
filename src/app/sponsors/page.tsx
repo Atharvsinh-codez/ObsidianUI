@@ -24,7 +24,6 @@ export default function Page() {
       email: "jadavatharv2010@gmail.com",
       sponsor: [
         { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
-        { "@type": "Organization", name: "Tracwell", url: "https://tracwell.app" },
       ],
     },
   };

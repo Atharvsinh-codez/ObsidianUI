@@ -1,6 +1,6 @@
 # ObsidianUI Terms of Service
 
-Last updated: October 18, 2026
+Last updated: December 6, 2026
 
 These Terms cover your use of obsidianui.dev and any ObsidianUI sponsorship you buy.
 
@@ -185,7 +185,7 @@ We may cancel a sponsorship if renewal payments keep failing, if the sponsorship
 
 Apart from the open-source code covered by the MIT License, the Website’s design, the ObsidianUI name and logo, and our original Content belong to ObsidianUI. You may mention ObsidianUI by name to say that your project uses it, but you may not use the ObsidianUI name or logo in a way that suggests we endorse or are affiliated with you without our written permission.
 
-Names and logos of sponsors and partners, such as Vercel and Tracwell, belong to their owners and appear with their permission.
+Names and logos of sponsors and partners, such as Vercel, belong to their owners and appear with their permission.
 
 ## 12. Contributions and feedback
 
@@ -195,7 +195,7 @@ If you send us ideas, feedback, or feature requests, we may use them without owi
 
 ## 13. Third-party services and links
 
-The Website relies on third-party services, including Vercel for hosting, Cloudflare for media delivery, Tracwell for analytics, Dodo Payments for checkout, and GitHub, X, and Telegram for code and communication. Each is governed by its own terms and policies, and we aren’t responsible for their availability or actions.
+The Website relies on third-party services, including Vercel for hosting, Cloudflare for media delivery, Dodo Payments for checkout, and GitHub, X, and Telegram for code and communication. Each is governed by its own terms and policies, and we aren’t responsible for their availability or actions.
 
 Links to other websites, including sponsor links, are there for convenience. We don’t control those sites and aren’t responsible for their content or practices.
 
@@ -203,7 +203,7 @@ Links to other websites, including sponsor links, are there for convenience. We 
 
 We collect as little as we can:
 
-- **Analytics.** Tracwell tells us which pages people use and which code they copy, in aggregate.
+- **Analytics.** Our analytics tell us which pages people use and which code they copy, in aggregate.
 - **Sponsors.** Dodo Payments shares the details we need to manage your subscription, such as your name and email address. We also keep the Sponsor Materials you send us.
 - **Messages.** If you email or DM us, we keep the conversation so we can reply and manage your sponsorship.
 

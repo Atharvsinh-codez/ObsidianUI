@@ -2,7 +2,7 @@
 
 > Open-source React components with complete source downloads, usage examples, and interactive previews.
 
-Platform Partners - Vercel [ Hosting Sponsor ] & Tracwell [Analytics Sponsor ]
+Platform Partner - Vercel [ Hosting Sponsor ]
 
 Use ObsidianUI to add buttons, navigation, galleries, scroll animations, text streams, and interface details to React interfaces. The source is yours to customize. Public reads require no account, API key, or JavaScript.
 

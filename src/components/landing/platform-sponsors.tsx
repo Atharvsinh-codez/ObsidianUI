@@ -5,7 +5,6 @@ import "./platform-sponsors.css";
 
 const platformLinks = {
   vercel: "http://vercel.com?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor",
-  tracwell: "https://tracwell.app?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor",
 };
 
 export function VercelLogo() {
@@ -25,22 +24,6 @@ export function VercelLogo() {
   );
 }
 
-export function TracwellLogo() {
-  return (
-    <span className="obsidianui-sponsor-tracwell-logo" aria-hidden="true">
-      <svg viewBox="0 0 96 96">
-        <title>Tracwell</title>
-        <g transform="translate(0 7)">
-          <path d="M12 75c-5 0-8-5-5-10l19-35c3-6 10-8 16-5s8 10 5 16L29 72c-1 2-4 3-7 3H12Z" fill="#8CB4FF" />
-          <path d="M43 75c-5 0-8-5-5-10L67 12c3-6 10-8 16-5s8 10 5 16L60 72c-1 2-4 3-7 3H43Z" fill="#357DFF" />
-          <circle cx="82" cy="67" r="9" fill="#174EA6" />
-        </g>
-      </svg>
-      <span>Tracwell</span>
-    </span>
-  );
-}
-
 export function PlatformSponsors() {
   return (
     <section className="landing-platform-sponsors" aria-labelledby="platform-sponsors-title">
@@ -49,7 +32,7 @@ export function PlatformSponsors() {
           <h2 id="platform-sponsors-title" className="landing-platform-sponsor-title">
             Platform Sponsors
           </h2>
-          <span className="sr-only">Platform Partners - Vercel [ Hosting Sponsor ] &amp; Tracwell [Analytics Sponsor ]</span>
+          <span className="sr-only">Platform Partner - Vercel [ Hosting Sponsor ]</span>
           <p className="landing-platform-sponsor-desc">
             Products that back ObsidianUI through their open-source programs.
           </p>
@@ -66,18 +49,6 @@ export function PlatformSponsors() {
             >
               <VercelLogo />
               <span>Hosting Sponsor</span>
-            </a>
-          </div>
-          <div className="landing-platform-sponsor-slot">
-            <a
-              className="landing-platform-sponsor-card"
-              href={platformLinks.tracwell}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Tracwell — Analytics Sponsor"
-            >
-              <TracwellLogo />
-              <span>Analytics Sponsor</span>
             </a>
           </div>
         </div>
