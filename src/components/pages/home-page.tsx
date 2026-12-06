@@ -10,7 +10,7 @@ const Page = () => {
         <div className="landing-typography">
             <MobileNotification />
             <main id="main-content" className="overflow-hidden noScrollbar">
-                <span className="sr-only">Platform Partner - Vercel [ Hosting Sponsor ]</span>
+                <span className="sr-only">Platform Partners - Vercel [ Hosting Sponsor ] & WinFloat [ Productivity Sponsor ]</span>
                 <p className="sr-only">{siteAnnouncement}</p>
                 <HeroSection />
 

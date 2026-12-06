@@ -5,6 +5,7 @@ import "./platform-sponsors.css";
 
 const platformLinks = {
   vercel: "http://vercel.com?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor",
+  winfloat: "https://winfloat.com?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor",
 };
 
 export function VercelLogo() {
@@ -24,6 +25,16 @@ export function VercelLogo() {
   );
 }
 
+export function WinFloatLogo() {
+  return (
+    <span className="obsidianui-sponsor-winfloat-logo" aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo/winfloat-icon.png" alt="" width={58} height={58} loading="lazy" decoding="async" />
+      <span>WinFloat</span>
+    </span>
+  );
+}
+
 export function PlatformSponsors() {
   return (
     <section className="landing-platform-sponsors" aria-labelledby="platform-sponsors-title">
@@ -32,7 +43,7 @@ export function PlatformSponsors() {
           <h2 id="platform-sponsors-title" className="landing-platform-sponsor-title">
             Platform Sponsors
           </h2>
-          <span className="sr-only">Platform Partner - Vercel [ Hosting Sponsor ]</span>
+          <span className="sr-only">Platform Partners - Vercel [ Hosting Sponsor ] & WinFloat [ Productivity Sponsor ]</span>
           <p className="landing-platform-sponsor-desc">
             Products that back ObsidianUI through their open-source programs.
           </p>
@@ -49,6 +60,18 @@ export function PlatformSponsors() {
             >
               <VercelLogo />
               <span>Hosting Sponsor</span>
+            </a>
+          </div>
+          <div className="landing-platform-sponsor-slot">
+            <a
+              className="landing-platform-sponsor-card"
+              href={platformLinks.winfloat}
+              target="_blank"
+              rel="noopener"
+              aria-label="WinFloat — Productivity Sponsor"
+            >
+              <WinFloatLogo />
+              <span>Productivity Sponsor</span>
             </a>
           </div>
         </div>

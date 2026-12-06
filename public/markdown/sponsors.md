@@ -4,9 +4,10 @@ Support ObsidianUI and help keep its open-source React components free for devel
 
 ## Platform sponsors
 
-Platform Partner - Vercel [ Hosting Sponsor ]
+Platform Partners - Vercel [ Hosting Sponsor ] & WinFloat [ Productivity Sponsor ]
 
 - [Vercel](https://vercel.com): Hosting Sponsor through its open-source program.
+- [WinFloat](https://winfloat.com): Productivity Sponsor. A Dynamic Island for Windows.
 
 ## Monthly sponsorship tiers
 

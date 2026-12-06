@@ -83,7 +83,7 @@ export function VercelLogo({ className }: { className?: string }) {
   );
 }
 
-export function TracwellLogo({ className }: { className?: string }) {
+export function WinFloatLogo({ className }: { className?: string }) {
   return (
     <span
       className={cn(
@@ -92,15 +92,17 @@ export function TracwellLogo({ className }: { className?: string }) {
       )}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 96 96" className="size-6 sm:size-8 shrink-0">
-        <title>Tracwell</title>
-        <g transform="translate(0 7)">
-          <path d="M12 75c-5 0-8-5-5-10l19-35c3-6 10-8 16-5s8 10 5 16L29 72c-1 2-4 3-7 3H12Z" fill="#8CB4FF" />
-          <path d="M43 75c-5 0-8-5-5-10L67 12c3-6 10-8 16-5s8 10 5 16L60 72c-1 2-4 3-7 3H43Z" fill="#357DFF" />
-          <circle cx="82" cy="67" r="9" fill="#174EA6" />
-        </g>
-      </svg>
-      <span>Tracwell</span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="https://cdn.winfloat.com/art/winfloat-icon-256.png"
+        alt=""
+        width={32}
+        height={32}
+        loading="lazy"
+        decoding="async"
+        className="size-6 sm:size-8 shrink-0 rounded-[22%]"
+      />
+      <span>WinFloat</span>
     </span>
   );
 }
@@ -114,11 +116,12 @@ const defaultItems: [SplitShowcaseItem, SplitShowcaseItem] = [
     ariaLabel: "Vercel — Hosting Sponsor",
   },
   {
-    id: "tracwell",
-    title: <TracwellLogo />,
-    tag: "Analytics Sponsor",
-    href: "https://tracwell.app?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor",
-    ariaLabel: "Tracwell — Analytics Sponsor",
+    id: "winfloat",
+    title: <WinFloatLogo />,
+    tag: "Productivity Sponsor",
+    href: "https://winfloat.com?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor",
+    rel: "noopener",
+    ariaLabel: "WinFloat — Productivity Sponsor",
   },
 ];
 
@@ -328,6 +331,6 @@ export function cn(...inputs: ClassValue[]) {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| items | [SplitShowcaseItem, SplitShowcaseItem] | Vercel & Tracwell | Array of two items to display in the split showcase cards |
+| items | [SplitShowcaseItem, SplitShowcaseItem] | Vercel & WinFloat | Array of two items to display in the split showcase cards |
 | className | string | - | Optional custom CSS class names for the showcase grid |
 | children | ReactNode | - | Optional custom children to override the default split layout |

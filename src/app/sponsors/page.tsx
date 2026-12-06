@@ -24,6 +24,7 @@ export default function Page() {
       email: "jadavatharv2010@gmail.com",
       sponsor: [
         { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
+        { "@type": "Organization", name: "WinFloat", url: "https://winfloat.com" },
       ],
     },
   };
