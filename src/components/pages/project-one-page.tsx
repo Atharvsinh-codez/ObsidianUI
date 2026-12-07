@@ -6,7 +6,7 @@ import { PreviewVideo } from "@/components/media/preview-video";
 
 const project = {
     title: "Project One",
-    videoUrl: "https://cdn.obsidianui.dev/templates/project-one.mp4",
+    videoUrl: "https://cf-cdn.obsidianui.dev/templates/project-one.mp4",
     previewUrl: "https://project-one.obsidianui.dev/",
     githubUrl: "https://github.com/Atharvsinh-codez/Project-1",
     tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "Next.js"],

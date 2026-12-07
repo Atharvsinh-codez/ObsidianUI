@@ -190,7 +190,7 @@ A landing page concept exploring a futuristic visual direction around the creato
 
 - [Live preview](https://project-one.obsidianui.dev/)
 - [Source repository](https://github.com/Atharvsinh-codez/Project-1)
-- [Template preview video](https://cdn.obsidianui.dev/templates/project-one.mp4)
+- [Template preview video](https://cf-cdn.obsidianui.dev/templates/project-one.mp4)
 - [All templates](https://www.obsidianui.dev/templates)
 
 Follow the template repository's installation instructions and license. This template has a separate source repository; it is not a component registry item.
@@ -2251,31 +2251,31 @@ const defaultItems = [
 ];
 
 const defaultImages = [
-  "https://cdn-new.obsidianui.dev/imagess/1.png",
-  "https://cdn-new.obsidianui.dev/imagess/2.png",
-  "https://cdn-new.obsidianui.dev/imagess/3.png",
-  "https://cdn-new.obsidianui.dev/imagess/4.png",
-  "https://cdn-new.obsidianui.dev/imagess/5.png",
-  "https://cdn-new.obsidianui.dev/imagess/6.png",
-  "https://cdn-new.obsidianui.dev/imagess/7.png",
-  "https://cdn-new.obsidianui.dev/imagess/8.png",
-  "https://cdn-new.obsidianui.dev/imagess/9.png",
-  "https://cdn-new.obsidianui.dev/imagess/10.png",
-  "https://cdn-new.obsidianui.dev/imagess/11.png",
-  "https://cdn-new.obsidianui.dev/imagess/12.png",
-  "https://cdn-new.obsidianui.dev/imagess/13.png",
-  "https://cdn-new.obsidianui.dev/imagess/14.png",
-  "https://cdn-new.obsidianui.dev/imagess/15.png",
-  "https://cdn-new.obsidianui.dev/imagess/16.png",
-  "https://cdn-new.obsidianui.dev/imagess/17.png",
-  "https://cdn-new.obsidianui.dev/imagess/18.png",
-  "https://cdn-new.obsidianui.dev/imagess/19.png",
-  "https://cdn-new.obsidianui.dev/imagess/20.jpg",
-  "https://cdn-new.obsidianui.dev/imagess/21.jpg",
-  "https://cdn-new.obsidianui.dev/imagess/22.jpg",
-  "https://cdn-new.obsidianui.dev/imagess/23.jpg",
-  "https://cdn-new.obsidianui.dev/imagess/24.jpg",
-  "https://cdn-new.obsidianui.dev/imagess/25.jpg",
+  "https://cf-cdn.obsidianui.dev/imagess/1.png",
+  "https://cf-cdn.obsidianui.dev/imagess/2.png",
+  "https://cf-cdn.obsidianui.dev/imagess/3.png",
+  "https://cf-cdn.obsidianui.dev/imagess/4.png",
+  "https://cf-cdn.obsidianui.dev/imagess/5.png",
+  "https://cf-cdn.obsidianui.dev/imagess/6.png",
+  "https://cf-cdn.obsidianui.dev/imagess/7.png",
+  "https://cf-cdn.obsidianui.dev/imagess/8.png",
+  "https://cf-cdn.obsidianui.dev/imagess/9.png",
+  "https://cf-cdn.obsidianui.dev/imagess/10.png",
+  "https://cf-cdn.obsidianui.dev/imagess/11.png",
+  "https://cf-cdn.obsidianui.dev/imagess/12.png",
+  "https://cf-cdn.obsidianui.dev/imagess/13.png",
+  "https://cf-cdn.obsidianui.dev/imagess/14.png",
+  "https://cf-cdn.obsidianui.dev/imagess/15.png",
+  "https://cf-cdn.obsidianui.dev/imagess/16.png",
+  "https://cf-cdn.obsidianui.dev/imagess/17.png",
+  "https://cf-cdn.obsidianui.dev/imagess/18.png",
+  "https://cf-cdn.obsidianui.dev/imagess/19.png",
+  "https://cf-cdn.obsidianui.dev/imagess/20.jpg",
+  "https://cf-cdn.obsidianui.dev/imagess/21.jpg",
+  "https://cf-cdn.obsidianui.dev/imagess/22.jpg",
+  "https://cf-cdn.obsidianui.dev/imagess/23.jpg",
+  "https://cf-cdn.obsidianui.dev/imagess/24.jpg",
+  "https://cf-cdn.obsidianui.dev/imagess/25.jpg",
 ];
 
 const vertexShader = `
@@ -3108,7 +3108,7 @@ import { DraggableMarquee } from "@/components/block/draggable-marquee";
 const items = [
   {
     "id": 1,
-    "src": "https://cdn-new.obsidianui.dev/imagess/1.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/1.png",
     "alt": "Landscape photograph 1",
     "width": 420,
     "height": 520,
@@ -3116,7 +3116,7 @@ const items = [
   },
   {
     "id": 2,
-    "src": "https://cdn-new.obsidianui.dev/imagess/2.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/2.png",
     "alt": "Landscape photograph 2",
     "width": 420,
     "height": 520,
@@ -3124,7 +3124,7 @@ const items = [
   },
   {
     "id": 3,
-    "src": "https://cdn-new.obsidianui.dev/imagess/3.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/3.png",
     "alt": "Landscape photograph 3",
     "width": 420,
     "height": 520,
@@ -3132,7 +3132,7 @@ const items = [
   },
   {
     "id": 4,
-    "src": "https://cdn-new.obsidianui.dev/imagess/4.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/4.png",
     "alt": "Landscape photograph 4",
     "width": 420,
     "height": 520,
@@ -3160,7 +3160,7 @@ import { DraggableMarquee } from "@/components/block/draggable-marquee";
 const items = [
   {
     "id": 1,
-    "src": "https://cdn-new.obsidianui.dev/imagess/1.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/1.png",
     "alt": "Landscape photograph 1",
     "width": 420,
     "height": 520,
@@ -3168,7 +3168,7 @@ const items = [
   },
   {
     "id": 2,
-    "src": "https://cdn-new.obsidianui.dev/imagess/2.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/2.png",
     "alt": "Landscape photograph 2",
     "width": 420,
     "height": 520,
@@ -3176,7 +3176,7 @@ const items = [
   },
   {
     "id": 3,
-    "src": "https://cdn-new.obsidianui.dev/imagess/3.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/3.png",
     "alt": "Landscape photograph 3",
     "width": 420,
     "height": 520,
@@ -3184,7 +3184,7 @@ const items = [
   },
   {
     "id": 4,
-    "src": "https://cdn-new.obsidianui.dev/imagess/4.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/4.png",
     "alt": "Landscape photograph 4",
     "width": 420,
     "height": 520,
@@ -4572,11 +4572,11 @@ export interface ParallaxSliderProps {
 }
 
 export const defaultParallaxSlides: ParallaxSlide[] = [
-  { title: "Missing Piece", image: "https://cdn-new.obsidianui.dev/parallax-slider-images/missing-piece.webp", alt: "A hand placing the last puzzle piece into its gap", focus: "50% 75%" },
-  { title: "Enter", image: "https://cdn-new.obsidianui.dev/parallax-slider-images/enter.webp", alt: "A finger pressing the Enter key", focus: "66% 75%" },
-  { title: "Opening Move", image: "https://cdn-new.obsidianui.dev/parallax-slider-images/opening-move.webp", alt: "Two hands moving a king and a pawn across a chessboard", focus: "34% 60%" },
-  { title: "Hand Off", image: "https://cdn-new.obsidianui.dev/parallax-slider-images/hand-off.webp", alt: "One hand passing a glowing sphere to another", focus: "50% 50%" },
-  { title: "Fine Tune", image: "https://cdn-new.obsidianui.dev/parallax-slider-images/fine-tune.webp", alt: "A hand turning a large control dial", focus: "55% 70%" },
+  { title: "Missing Piece", image: "https://cf-cdn.obsidianui.dev/parallax-slider-images/missing-piece.webp", alt: "A hand placing the last puzzle piece into its gap", focus: "50% 75%" },
+  { title: "Enter", image: "https://cf-cdn.obsidianui.dev/parallax-slider-images/enter.webp", alt: "A finger pressing the Enter key", focus: "66% 75%" },
+  { title: "Opening Move", image: "https://cf-cdn.obsidianui.dev/parallax-slider-images/opening-move.webp", alt: "Two hands moving a king and a pawn across a chessboard", focus: "34% 60%" },
+  { title: "Hand Off", image: "https://cf-cdn.obsidianui.dev/parallax-slider-images/hand-off.webp", alt: "One hand passing a glowing sphere to another", focus: "50% 50%" },
+  { title: "Fine Tune", image: "https://cf-cdn.obsidianui.dev/parallax-slider-images/fine-tune.webp", alt: "A hand turning a large control dial", focus: "55% 70%" },
 ];
 
 const LERP = 0.05;
@@ -6599,11 +6599,11 @@ export function VPrism({ settings, className = '' }: VPrismProps) {
 
     // Load assets
     Promise.all([
-      textureLoader.loadAsync('https://cdn-new.obsidianui.dev/effects/v-prism/lensflare2.png'),
-      textureLoader.loadAsync('https://cdn-new.obsidianui.dev/effects/v-prism/lensflare0_bw.jpg'),
-      textureLoader.loadAsync('https://cdn-new.obsidianui.dev/effects/v-prism/lensflare3.png'),
-      textureLoader.loadAsync('https://cdn-new.obsidianui.dev/effects/v-prism/lensflare0_bw.png'),
-      new GLTFLoader().loadAsync('https://cdn-new.obsidianui.dev/effects/v-prism/prism.glb'),
+      textureLoader.loadAsync('https://cf-cdn.obsidianui.dev/effects/v-prism/lensflare2.png'),
+      textureLoader.loadAsync('https://cf-cdn.obsidianui.dev/effects/v-prism/lensflare0_bw.jpg'),
+      textureLoader.loadAsync('https://cf-cdn.obsidianui.dev/effects/v-prism/lensflare3.png'),
+      textureLoader.loadAsync('https://cf-cdn.obsidianui.dev/effects/v-prism/lensflare0_bw.png'),
+      new GLTFLoader().loadAsync('https://cf-cdn.obsidianui.dev/effects/v-prism/prism.glb'),
     ]).then(([sTex, gTex, dotTex, fGlowTex, gltf]) => {
       if (isDisposed) return;
 

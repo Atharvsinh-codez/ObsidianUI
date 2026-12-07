@@ -52,7 +52,7 @@ const nextConfig = {
         }];
     },
     async rewrites() {
-        return [{ source: '/cdn/:path*', destination: 'https://cdn-new.obsidianui.dev/:path*' }];
+        return [{ source: '/cdn/:path*', destination: 'https://cf-cdn.obsidianui.dev/:path*' }];
     },
     turbopack: {
         resolveAlias: {
@@ -64,7 +64,7 @@ const nextConfig = {
         remotePatterns: [
             {
                 protocol: 'https',
-                hostname: 'cdn-new.obsidianui.dev',
+                hostname: 'cf-cdn.obsidianui.dev',
             },
             {
                 protocol: 'https',

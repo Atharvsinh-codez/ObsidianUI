@@ -67,7 +67,7 @@ describe('ParallaxSlider', () => {
     it('ships demo slides served from the ObsidianUI CDN', () => {
         expect(defaultParallaxSlides).toHaveLength(5)
         for (const slide of defaultParallaxSlides) {
-            expect(slide.image).toMatch(/^https:\/\/cdn-new\.obsidianui\.dev\/parallax-slider-images\/[a-z-]+\.webp$/)
+            expect(slide.image).toMatch(/^https:\/\/cf-cdn\.obsidianui\.dev\/parallax-slider-images\/[a-z-]+\.webp$/)
             expect(slide.alt).toBeTruthy()
         }
     })

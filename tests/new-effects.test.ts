@@ -30,7 +30,7 @@ test("new effects have discoverable docs, complete copyable source, and self-con
         assert.doesNotMatch(markdown, /web-vault|montra|regem|seorun/i);
         for (const asset of item.meta?.remoteAssets ?? []) {
             const url = new URL(asset);
-            assert.ok(["https://www.obsidianui.dev", "https://cdn-new.obsidianui.dev"].includes(url.origin));
+            assert.ok(["https://www.obsidianui.dev", "https://cf-cdn.obsidianui.dev"].includes(url.origin));
             if (url.origin === "https://www.obsidianui.dev") {
                 assert.ok(fs.statSync(path.join(root, "public", decodeURIComponent(url.pathname))).size > 0, `Missing demo asset ${asset}`);
             }

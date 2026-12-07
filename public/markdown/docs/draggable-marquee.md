@@ -17,7 +17,7 @@ import { DraggableMarquee } from "@/components/block/draggable-marquee";
 const items = [
   {
     "id": 1,
-    "src": "https://cdn-new.obsidianui.dev/imagess/1.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/1.png",
     "alt": "Landscape photograph 1",
     "width": 420,
     "height": 520,
@@ -25,7 +25,7 @@ const items = [
   },
   {
     "id": 2,
-    "src": "https://cdn-new.obsidianui.dev/imagess/2.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/2.png",
     "alt": "Landscape photograph 2",
     "width": 420,
     "height": 520,
@@ -33,7 +33,7 @@ const items = [
   },
   {
     "id": 3,
-    "src": "https://cdn-new.obsidianui.dev/imagess/3.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/3.png",
     "alt": "Landscape photograph 3",
     "width": 420,
     "height": 520,
@@ -41,7 +41,7 @@ const items = [
   },
   {
     "id": 4,
-    "src": "https://cdn-new.obsidianui.dev/imagess/4.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/4.png",
     "alt": "Landscape photograph 4",
     "width": 420,
     "height": 520,
@@ -69,7 +69,7 @@ import { DraggableMarquee } from "@/components/block/draggable-marquee";
 const items = [
   {
     "id": 1,
-    "src": "https://cdn-new.obsidianui.dev/imagess/1.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/1.png",
     "alt": "Landscape photograph 1",
     "width": 420,
     "height": 520,
@@ -77,7 +77,7 @@ const items = [
   },
   {
     "id": 2,
-    "src": "https://cdn-new.obsidianui.dev/imagess/2.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/2.png",
     "alt": "Landscape photograph 2",
     "width": 420,
     "height": 520,
@@ -85,7 +85,7 @@ const items = [
   },
   {
     "id": 3,
-    "src": "https://cdn-new.obsidianui.dev/imagess/3.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/3.png",
     "alt": "Landscape photograph 3",
     "width": 420,
     "height": 520,
@@ -93,7 +93,7 @@ const items = [
   },
   {
     "id": 4,
-    "src": "https://cdn-new.obsidianui.dev/imagess/4.png",
+    "src": "https://cf-cdn.obsidianui.dev/imagess/4.png",
     "alt": "Landscape photograph 4",
     "width": 420,
     "height": 520,

@@ -1,13 +1,13 @@
 import manifest from "./r2-manifest.json";
 
-const R2_BASE = (process.env.NEXT_PUBLIC_R2_URL || 'https://cdn-new.obsidianui.dev').replace(/\/$/, '');
+const R2_BASE = (process.env.NEXT_PUBLIC_R2_URL || 'https://cf-cdn.obsidianui.dev').replace(/\/$/, '');
 const uploadedAssets = manifest as Record<string, string>;
 
 /**
  * Resolves a public asset path to the Cloudflare R2 CDN URL.
  * If the path is already a full URL, returns it directly.
  * Example: r2('/logo/bg-less.png')
- *       -> 'https://cdn-new.obsidianui.dev/logo/bg-less.png?v=3'
+ *       -> 'https://cf-cdn.obsidianui.dev/logo/bg-less.png?v=3'
  */
 export function r2(assetPath: string): string {
   if (!assetPath) return '';
@@ -22,7 +22,7 @@ export function r2(assetPath: string): string {
   return uploadedUrl;
 }
 
-const R2_CDN_HOSTS = new Set(["cdn-new.obsidianui.dev", "pub-830233752de349e29c6104a501b309d4.r2.dev"]);
+const R2_CDN_HOSTS = new Set(["cf-cdn.obsidianui.dev", "pub-830233752de349e29c6104a501b309d4.r2.dev"]);
 
 export function toSameOrigin(url: string): string {
   if (!url) return '';
