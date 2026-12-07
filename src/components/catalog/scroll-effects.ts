@@ -6,7 +6,7 @@ export type ScrollSlug = typeof scrollEffects[number]["slug"];
 
 export const scrollMarqueeImages = [1, 2, 3, 4].map(index => ({
   id: index,
-  src: `https://cdn-new.obsidianui.dev/imagess/${index}.png`,
+  src: `https://cf-cdn.obsidianui.dev/imagess/${index}.png`,
   alt: `Landscape photograph ${index}`,
   width: 420,
   height: 520,

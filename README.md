@@ -1,7 +1,7 @@
 <div align="center">
   <a href="https://www.obsidianui.dev">
     <img
-      src="https://cdn-new.obsidianui.dev/og-image.png"
+      src="https://cf-cdn.obsidianui.dev/og-image.png"
       alt="ObsidianUI - React & Tailwind CSS Components Library"
       width="100%"
     />
@@ -155,6 +155,6 @@ ObsidianUI is released under the [MIT License](LICENSE).
 
 <div align="center">
   <br />
-  <img src="https://cdn-new.obsidianui.dev/logo/bg-less.png" alt="ObsidianUI" width="28" />
+  <img src="https://cf-cdn.obsidianui.dev/logo/bg-less.png" alt="ObsidianUI" width="28" />
   <p><sub>Built by <a href="https://x.com/athrix_codes">@athrix_codes</a></sub></p>
 </div>

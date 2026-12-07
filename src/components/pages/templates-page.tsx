@@ -9,7 +9,7 @@ export const templates = [
         title: "Project One",
         tags: ["Landing", "Fintech", "Web3"],
         href: "/project-one",
-        videoUrl: "https://cdn.obsidianui.dev/templates/project-one.mp4",
+        videoUrl: "https://cf-cdn.obsidianui.dev/templates/project-one.mp4",
         poster: "https://image.mux.com/douTLfhlOThh95tbZdrKwYDGynkP2LG9lKiUbJ00X77Q/thumbnail.png?time=1",
     },
 ];
