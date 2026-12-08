@@ -1,9 +1,0 @@
-{
-  "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "obsidianui-cdn-cors",
-  "account_id": "1da22c19548115accf1b98ab7c562b2c",
-  "main": "index.js",
-  "compatibility_date": "2026-10-01",
-  "workers_dev": false,
-  "routes": [{ "pattern": "cf-cdn.obsidianui.dev/*", "zone_name": "obsidianui.dev" }]
-}
