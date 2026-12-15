@@ -2,7 +2,7 @@
   <a href="https://www.obsidianui.dev">
     <img
       src="https://cf-cdn.obsidianui.dev/og-image.png"
-      alt="ObsidianUI - React & Tailwind CSS Components Library"
+      alt="ObsidianUI - React & Tailwind CSS Components Library."
       width="100%"
     />
   </a>
