@@ -32,7 +32,7 @@
   "dependencies": {
     "@duo-icons/react": "^1.0.1",
     "@hookform/resolvers": "^5.2.2",
-    "@modelcontextprotocol/sdk": "^1.25.1",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "@number-flow/react": "^0.6.2",
     "@opennextjs/cloudflare": "^1.20.15",
     "@paper-design/shaders-react": "^0.0.71",
