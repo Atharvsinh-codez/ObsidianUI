@@ -46,11 +46,11 @@ export const HeroSection = () => {
 
 
   return (
-    <div className="w-full flex justify-center items-center bg-white px-2 pt-2 pb-8 dark:bg-black md:px-3 md:pt-3 md:pb-12">
+    <div className="relative z-30 w-full flex justify-center items-center bg-white px-2 pt-2 pb-8 dark:bg-black md:px-3 md:pt-3 md:pb-12">
       <div
         ref={containerRef}
         onMouseMove={handleMouseMove}
-        className="relative h-[calc(100svh-var(--site-header-height))] min-h-[550px] md:min-h-[600px] max-h-[900px] w-full flex flex-col items-center justify-center overflow-hidden rounded-3xl md:rounded-[32px] transition-colors duration-300 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)]"
+        className="relative min-h-[max(550px,calc(100svh-var(--site-header-height)))] md:h-[calc(100svh-var(--site-header-height))] md:min-h-[600px] md:max-h-[900px] w-full flex flex-col items-center justify-center rounded-3xl md:rounded-[32px] transition-colors duration-300 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)]"
         style={{
           background: isDark
             ? `radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.03), transparent 40%),
@@ -59,24 +59,32 @@ export const HeroSection = () => {
                linear-gradient(to bottom, #ffffff 0%, #f9fafb 50%, #f6f7f9 100%)`,
         } as React.CSSProperties}
       >
-        {/* Vertical Lines Pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.015] dark:opacity-[0.03] pointer-events-none"
-          style={{
-            backgroundImage: isDark
-              ? "linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)"
-              : "linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px)",
-            backgroundSize: "80px 100%",
-          }}
-        />
+        {/* Clips the artwork only, so the search results can extend past the hero. */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
+          {/* Vertical Lines Pattern */}
+          <div
+            className="absolute inset-0 opacity-[0.015] dark:opacity-[0.03] pointer-events-none"
+            style={{
+              backgroundImage: isDark
+                ? "linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)"
+                : "linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px)",
+              backgroundSize: "80px 100%",
+            }}
+          />
 
-        {/* Subtle Grain Texture */}
-        <div
-          className="absolute inset-0 opacity-[0.015] pointer-events-none mix-blend-overlay"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-          }}
-        />
+          {/* Subtle Grain Texture */}
+          <div
+            className="absolute inset-0 opacity-[0.015] pointer-events-none mix-blend-overlay"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+            }}
+          />
+
+          {/* Large Background Text */}
+          <span className="landing-hero-watermark" aria-hidden="true">
+            ObsidianUI
+          </span>
+        </div>
 
         <div className="landing-intro landing-intro-sponsor relative z-10 flex justify-center px-4 pt-10 md:pt-0">
           <HeroSponsorPill />
@@ -182,11 +190,6 @@ export const HeroSection = () => {
             </div>
           </div>
         </div>
-
-        {/* Large Background Text */}
-        <span className="landing-hero-watermark" aria-hidden="true">
-          ObsidianUI
-        </span>
       </div>
     </div>
   );

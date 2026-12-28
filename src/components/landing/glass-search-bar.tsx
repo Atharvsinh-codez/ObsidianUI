@@ -8,11 +8,18 @@ import { cn } from "@/lib/utils";
 
 import { componentLinks as COMPONENTS } from "@/components/site/component-links";
 
+// Room taken by the sticky header, the gap, and the results panel's own padding.
+const HEADER_HEIGHT = 64;
+const PANEL_CHROME = 28;
+const FULL_LIST_HEIGHT = 220;
+
 export default function GlassSearchBar() {
   const [isFocused, setIsFocused] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [placement, setPlacement] = useState({ openUp: false, space: 280 });
   const router = useRouter();
+  const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const inputId = useId();
   const listId = `${inputId}-results`;
@@ -24,6 +31,14 @@ export default function GlassSearchBar() {
     : COMPONENTS.slice(0, 4), [query]);
 
   useEffect(() => {
+    const moveSelection = (step: number) => {
+      const count = filteredComponents.length;
+      if (!count) return;
+      const next = (selectedIndex + step + count) % count;
+      setSelectedIndex(next);
+      document.getElementById(`${listId}-${next}`)?.scrollIntoView?.({ block: "nearest" });
+    };
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "/" && inputRef.current?.getClientRects().length) {
         e.preventDefault();
@@ -33,13 +48,10 @@ export default function GlassSearchBar() {
       if (isFocused && document.activeElement === inputRef.current) {
         if (e.key === "ArrowDown") {
           e.preventDefault();
-          if (filteredComponents.length) setSelectedIndex((prev) => (prev + 1) % filteredComponents.length);
+          moveSelection(1);
         } else if (e.key === "ArrowUp") {
           e.preventDefault();
-          if (filteredComponents.length) setSelectedIndex(
-            (prev) =>
-              (prev - 1 + filteredComponents.length) % filteredComponents.length
-          );
+          moveSelection(-1);
         } else if (e.key === "Enter") {
           e.preventDefault();
           if (filteredComponents[selectedIndex]) {
@@ -55,7 +67,20 @@ export default function GlassSearchBar() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isFocused, filteredComponents, selectedIndex, router]);
+  }, [isFocused, filteredComponents, selectedIndex, router, listId]);
+
+  const openResults = () => {
+    const rect = rootRef.current?.getBoundingClientRect();
+    if (rect) {
+      const below = window.innerHeight - rect.bottom - PANEL_CHROME;
+      const above = rect.top - HEADER_HEIGHT - PANEL_CHROME;
+      // A touch keyboard covers whatever sits below the field, and it opens after this measurement.
+      const touchKeyboard = window.matchMedia?.("(pointer: coarse)")?.matches && above >= FULL_LIST_HEIGHT;
+      const openUp = touchKeyboard || (below < FULL_LIST_HEIGHT && above > below);
+      setPlacement({ openUp, space: Math.max(120, openUp ? above : below) });
+    }
+    setIsFocused(true);
+  };
 
   const handleItemClick = (href: string) => {
     router.push(href);
@@ -63,10 +88,10 @@ export default function GlassSearchBar() {
   };
 
   return (
-    <div data-slot="component-search" className="relative z-50 flex flex-col items-center md:items-start w-[90%] md:w-[360px] max-w-full">
+    <div ref={rootRef} data-slot="component-search" className="relative z-50 flex flex-col items-center md:items-start w-[90%] md:w-[360px] max-w-full">
       {/* Search Input - Glass Wrapper */}
       <div
-        className={cn("relative w-full p-2 bg-foreground/5 backdrop-blur-3xl border border-border/60 rounded-[24px] shadow-sm overflow-hidden transition-shadow duration-300", isFocused && "ring-2 ring-ring shadow-md")}
+        className={cn("relative w-full p-2 bg-foreground/5 backdrop-blur-3xl border border-border/60 rounded-[24px] shadow-sm overflow-hidden transition-shadow duration-300", isFocused && "ring-1 ring-ring shadow-md")}
       >
         {/* Inner Solid Core */}
         <div data-slot="search-core" className="landing-copy relative flex items-center justify-between gap-3 px-4 py-3 rounded-2xl transition-all w-full bg-card shadow-sm">
@@ -89,7 +114,7 @@ export default function GlassSearchBar() {
               }}
               placeholder="Search components..."
               className="bg-transparent border-none outline-none text-base sm:text-sm w-full min-w-0 transition-colors font-body not-italic text-current placeholder:text-current font-normal"
-              onFocus={() => setIsFocused(true)}
+              onFocus={openResults}
               onBlur={() => setIsFocused(false)}
             />
           </div>
@@ -111,7 +136,10 @@ export default function GlassSearchBar() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-x-4 bottom-4 z-[60] w-auto p-2 bg-foreground/5 backdrop-blur-3xl border border-border/60 rounded-[28px] shadow-2xl sm:absolute sm:inset-x-auto sm:bottom-auto sm:left-0 sm:top-full sm:w-full sm:mt-1.5"
+            className={cn(
+              "absolute left-0 z-[60] w-full p-2 bg-[color-mix(in_oklab,var(--foreground)_6%,var(--background))] border border-border/60 rounded-[28px] shadow-xl",
+              placement.openUp ? "origin-bottom bottom-full mb-1.5" : "origin-top top-full mt-1.5",
+            )}
           >
             {/* Inner List Core with Max Height */}
             <div className="rounded-[20px] overflow-hidden bg-card shadow-sm">
@@ -119,11 +147,12 @@ export default function GlassSearchBar() {
                 id={listId}
                 role="listbox"
                 aria-label="Matching components"
-                className="max-h-[24svh] sm:max-h-[280px] overflow-y-auto p-2 flex flex-col gap-1 custom-scrollbar"
+                className="max-h-[min(280px,var(--search-space))] overflow-y-auto p-2 flex flex-col gap-1 custom-scrollbar"
                 style={{
+                  "--search-space": `${placement.space}px`,
                   scrollbarWidth: "none",
                   msOverflowStyle: "none",
-                }}
+                } as React.CSSProperties}
               >
                 {filteredComponents.length > 0 ? (
                   filteredComponents.map((item, i) => (
@@ -135,7 +164,7 @@ export default function GlassSearchBar() {
                       onPointerDown={(event) => event.preventDefault()}
                       onClick={() => handleItemClick(item.href)}
                       onMouseEnter={() => setSelectedIndex(i)}
-                      className={cn("group flex items-center justify-between px-4 py-3 rounded-xl cursor-pointer transition-colors",
+                      className={cn("group flex items-center justify-between px-4 py-2.5 rounded-xl cursor-pointer transition-colors",
                         selectedIndex === i
                           ? "bg-accent shadow-sm"
                           : "hover:bg-accent/50"
