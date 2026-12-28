@@ -95,6 +95,11 @@
   transition: color 150ms ease;
 }
 
+.site-footer .site-footer-sponsor {
+  margin-top: 1rem;
+  border-radius: 999px;
+}
+
 .site-footer a:hover {
   color: var(--foreground);
 }

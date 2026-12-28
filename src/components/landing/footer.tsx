@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { friendLinks } from "@/lib/friend-links";
+import { HeroSponsorPill } from "@/components/landing/hero-sponsor-pill";
 import "./footer.css";
 
 const repository = "https://github.com/Atharvsinh-codez/ObsidianUI";
@@ -79,6 +80,7 @@ export default function Footer() {
             <a className="site-footer-credit" href="https://athrix.me" target="_blank" rel="noopener noreferrer">
               Built by Atharv
             </a>
+            <HeroSponsorPill className="site-footer-sponsor" />
           </div>
 
           <nav className="site-footer-columns" aria-label="Footer">

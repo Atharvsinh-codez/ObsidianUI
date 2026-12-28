@@ -65,6 +65,12 @@ export function sponsorTierFromQueryKeys(keys: readonly string[]) {
   return sponsorTiers.find(tier => keys.some(key => key.startsWith(`${tier.id}-sponsor`)));
 }
 
+export const diamondSponsor = {
+  name: "ServerOS",
+  tagline: "The operating layer for modern infrastructure",
+  href: "https://serveros.com/?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor",
+} as const;
+
 export const sponsorAssetChecklist = [
   {
     title: "Your logo",

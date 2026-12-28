@@ -7,7 +7,6 @@
   --sponsor-sheen: rgb(255 255 255 / 0.55);
   --sponsor-label: #6b6b73;
   --sponsor-name: #18181b;
-  --sponsor-divider: rgb(0 0 0 / 0.12);
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -39,7 +38,6 @@
   --sponsor-sheen: rgb(255 255 255 / 0.07);
   --sponsor-label: #8f8f96;
   --sponsor-name: #fafafa;
-  --sponsor-divider: rgb(255 255 255 / 0.14);
 }
 
 .hero-sponsor::before {
@@ -72,15 +70,24 @@
   scale: 0.96;
 }
 
-.hero-sponsor-label {
-  color: var(--sponsor-name);
-  font-weight: 500;
+.hero-sponsor-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
 
-.hero-sponsor-divider {
-  width: 1px;
-  height: 15px;
-  background: var(--sponsor-divider);
+.hero-sponsor-icon {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #1e2ad4 0%, #4d6cf3 100%);
+  color: #fff;
+}
+
+.hero-sponsor-icon svg {
+  height: 14px;
 }
 
 .hero-sponsor-name {

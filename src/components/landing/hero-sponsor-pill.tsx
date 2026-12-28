@@ -1,34 +1,46 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { diamondSponsor } from "@/lib/sponsors";
 import "./hero-sponsor-pill.css";
+
+function ServerOSIcon() {
+  return (
+    <span className="hero-sponsor-icon" aria-hidden="true">
+      <svg viewBox="0 1 17.7 20" fill="currentColor">
+        <path d="M17.195 5.59002C17.307 5.65502 17.322 5.78002 17.23 5.87002L15.377 7.66202C15.284 7.75202 15.183 7.72202 15.152 7.59802L14.282 4.10102C14.251 3.97602 14.316 3.92602 14.428 3.99102L17.195 5.59002ZM12.902 3.10802C13.0251 3.1895 13.1162 3.31103 13.16 3.45202L14.379 8.34602C14.3922 8.41525 14.3889 8.48662 14.3695 8.55436C14.35 8.6221 14.3149 8.68432 14.267 8.73602L12.163 10.77C12.071 10.86 11.97 10.83 11.939 10.705L9.624 1.40702C9.593 1.28202 9.658 1.23302 9.77 1.29702L12.902 3.10802ZM8.345 1.05802C8.457 0.993016 8.573 1.04202 8.604 1.16802L9.227 3.67002C9.258 3.79502 9.182 3.86802 9.059 3.83202L5.6 2.84002C5.477 2.80402 5.467 2.72302 5.579 2.65802L8.345 1.05802ZM4.051 3.54002C4.1827 3.47279 4.33386 3.45402 4.478 3.48702L9.319 4.87702C9.38541 4.90032 9.44543 4.93888 9.49423 4.98959C9.54303 5.04031 9.57926 5.10176 9.6 5.16902L10.308 8.01102C10.339 8.13602 10.264 8.20902 10.14 8.17402L0.942 5.53202C0.818 5.49702 0.809 5.41502 0.92 5.35102L4.051 3.54002ZM0 6.46602C0 6.33802 0.1 6.26202 0.224 6.29602L2.7 7.00802C2.824 7.04302 2.85 7.14502 2.757 7.23502L0.167 9.73902C0.077 9.82802 0 9.79602 0 9.66702V6.46602ZM0 11.432C0 11.303 0.076 11.125 0.168 11.036L3.79 7.53202C3.84318 7.48625 3.90632 7.45356 3.97438 7.43654C4.04244 7.41953 4.11354 7.41866 4.182 7.43402L6.994 8.24102C7.117 8.27702 7.143 8.37902 7.05 8.46802L0.168 15.125C0.076 15.215 0 15.183 0 15.054V11.432ZM0.505 16.409C0.393 16.345 0.378 16.219 0.47 16.129L2.323 14.338C2.415 14.248 2.516 14.278 2.547 14.402L3.418 17.9C3.449 18.024 3.384 18.074 3.272 18.01L0.505 16.409ZM4.799 18.892C4.67457 18.8115 4.58251 18.6897 4.539 18.548L3.322 13.654C3.30869 13.5849 3.3118 13.5135 3.33108 13.4458C3.35036 13.3781 3.38527 13.3158 3.433 13.264L5.537 11.23C5.629 11.14 5.73 11.17 5.762 11.295L8.076 20.593C8.108 20.718 8.042 20.768 7.931 20.703L4.799 18.892ZM9.355 20.943C9.243 21.008 9.127 20.958 9.096 20.833L8.473 18.33C8.442 18.206 8.518 18.132 8.641 18.168L12.101 19.162C12.224 19.197 12.233 19.279 12.122 19.342L9.355 20.943ZM13.649 18.46C13.5173 18.5272 13.3661 18.546 13.222 18.513L8.381 17.123C8.31459 17.0997 8.25457 17.0612 8.20577 17.0104C8.15697 16.9597 8.12074 16.8983 8.1 16.831L7.392 13.989C7.361 13.864 7.437 13.791 7.56 13.826L16.758 16.468C16.881 16.503 16.891 16.585 16.78 16.649L13.649 18.46ZM17.7 15.534C17.7 15.662 17.6 15.738 17.476 15.704L15 14.991C14.876 14.956 14.85 14.854 14.943 14.764L17.532 12.26C17.624 12.171 17.7 12.203 17.7 12.332V15.534ZM17.7 10.568C17.6922 10.7156 17.6327 10.8558 17.532 10.964L13.909 14.468C13.8558 14.5138 13.7927 14.5465 13.7246 14.5635C13.6566 14.5805 13.5855 14.5814 13.517 14.566L10.705 13.759C10.582 13.723 10.556 13.621 10.649 13.532L17.532 6.87502C17.624 6.78502 17.7 6.81802 17.7 6.94602V10.568Z" />
+      </svg>
+    </span>
+  );
+}
 
 export function HeroSponsorPill({
   className,
-  href = "/sponsors",
+  href = diamondSponsor.href,
   text,
   size = "default",
 }: {
   className?: string;
   href?: string;
-  /** Replaces the "Backed by | Sponsor" pair with a single line. */
+  /** Replaces the Diamond sponsor credit with a single line. */
   text?: string;
   size?: "default" | "sm";
 }) {
+  const external = href.startsWith("http");
+
   return (
     <Link
       href={href}
-      aria-label={text ?? "Backed by Sponsor, become a sponsor"}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener" : undefined}
       data-size={size}
       className={["hero-sponsor", className].filter(Boolean).join(" ")}
     >
       {text ? (
         <span className="hero-sponsor-name hero-sponsor-text">{text}</span>
       ) : (
-        <>
-          <span className="hero-sponsor-label">Backed by</span>
-          <span className="hero-sponsor-divider" aria-hidden="true" />
-          <span className="hero-sponsor-name">Sponsor</span>
-        </>
+        <span className="hero-sponsor-name hero-sponsor-text hero-sponsor-credit">
+          Backed by <ServerOSIcon /> {diamondSponsor.name}
+        </span>
       )}
       <span className="hero-sponsor-arrow" aria-hidden="true">
         <ArrowUpRight className="hero-sponsor-arrow-out" strokeWidth={2} />

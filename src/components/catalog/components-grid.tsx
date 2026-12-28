@@ -19,7 +19,7 @@ import FlipText from '@/components/block/flip-text'
 import { DiscoverButton } from '@/components/block/discover-button'
 import { HoverImg } from '@/components/block/hover-img'
 import { ParallaxSlider } from '@/components/block/parallax-slider'
-import { SplitShowcase, VercelLogo, WinFloatLogo } from '@/components/block/split-showcase'
+import { ServerOSLogo, SplitShowcase, VercelLogo } from '@/components/block/split-showcase'
 
 type ShowcaseSize = 'short' | 'medium' | 'tall'
 
@@ -95,7 +95,7 @@ const allComponents: ShowcaseItem[] = [
                 <div className="w-full max-w-[720px] select-none">
                     <SplitShowcase compact items={[
                         { id: 'vercel', title: <VercelLogo />, tag: 'Hosting Sponsor', href: '/docs/split-showcase', target: '_self', ariaLabel: 'View Split Showcase component' },
-                        { id: 'winfloat', title: <WinFloatLogo />, tag: 'Productivity Sponsor', href: '/docs/split-showcase', target: '_self', ariaLabel: 'View Split Showcase component' },
+                        { id: 'serveros', title: <ServerOSLogo />, tag: 'Infra Sponsor', href: '/docs/split-showcase', target: '_self', ariaLabel: 'View Split Showcase component' },
                     ]} />
                 </div>
             </div>

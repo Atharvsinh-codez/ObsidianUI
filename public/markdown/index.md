@@ -2,7 +2,9 @@
 
 > Design less. Ship better.
 
-Platform Partners - Vercel [ Hosting Sponsor ] & WinFloat [ Productivity Sponsor ]
+Diamond Sponsor - [ServerOS](https://serveros.com)
+
+Platform Partners - Vercel [ Hosting Sponsor ] & ServerOS [ Infra Sponsor ]
 
 ObsidianUI is an open-source React component library for animated, interactive interfaces. Browse component previews, read usage examples, and copy the complete source into your own project. Components use Tailwind CSS with Motion, GSAP, canvas, or WebGL where appropriate. You control the markup, styling, and behavior after installation.
 
