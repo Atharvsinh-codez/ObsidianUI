@@ -23,8 +23,8 @@ export default function Page() {
       "@type": "Organization", name: "ObsidianUI", url: "https://www.obsidianui.dev",
       email: "jadavatharv2010@gmail.com",
       sponsor: [
+        { "@type": "Organization", name: "ServerOS", url: "https://serveros.com" },
         { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
-        { "@type": "Organization", name: "WinFloat", url: "https://winfloat.com" },
       ],
     },
   };

@@ -2,12 +2,16 @@
 
 Support ObsidianUI and help keep its open-source React components free for developers.
 
+## Diamond sponsor
+
+- [ServerOS](https://serveros.com): The operating layer for modern infrastructure.
+
 ## Platform sponsors
 
-Platform Partners - Vercel [ Hosting Sponsor ] & WinFloat [ Productivity Sponsor ]
+Platform Partners - Vercel [ Hosting Sponsor ] & ServerOS [ Infra Sponsor ]
 
 - [Vercel](https://vercel.com): Hosting Sponsor through its open-source program.
-- [WinFloat](https://winfloat.com): Productivity Sponsor. A Dynamic Island for Windows.
+- [ServerOS](https://serveros.com): Infra Sponsor. The operating layer for modern infrastructure.
 
 ## Monthly sponsorship tiers
 

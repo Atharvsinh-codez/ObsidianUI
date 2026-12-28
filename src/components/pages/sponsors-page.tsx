@@ -7,15 +7,14 @@ import Link from "next/link";
 import { RaisedButton } from "@/components/ui/raised-button";
 import { CLICommand } from "@/components/docs/cli-command";
 import { HeroSponsorPill } from "@/components/landing/hero-sponsor-pill";
-import { WinFloatLogo } from "@/components/landing/platform-sponsors";
-import { sponsorContact, sponsorTiers, type SponsorTier } from "@/lib/sponsors";
+import { ServerOSLogo } from "@/components/block/split-showcase";
+import { diamondSponsor, sponsorContact, sponsorTiers, type SponsorTier } from "@/lib/sponsors";
 import "./sponsors-page.css";
 
 const sponsorshipInquiry =
   `mailto:${sponsorContact.email}?subject=ObsidianUI%20sponsorship%20inquiry`;
 const platformLinks = {
   vercel: "http://vercel.com?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor",
-  winfloat: "https://winfloat.com?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor",
 };
 
 const tiers = sponsorTiers;
@@ -67,13 +66,28 @@ function SponsorCheckout({ tier }: { tier: SponsorTier }) {
   );
 }
 
-function OpenSlot({ name, tier }: { name: string; tier: string }) {
+function DiamondSponsorSlot() {
+  return (
+    <a
+      href={diamondSponsor.href}
+      target="_blank"
+      rel="noopener"
+      aria-label={`${diamondSponsor.name}, Diamond sponsor`}
+      className="obsidianui-sponsor-slot obsidianui-sponsor-slot-diamond obsidianui-sponsor-slot-filled"
+    >
+      <ServerOSLogo className="obsidianui-sponsor-diamond-logo" />
+      <span>{diamondSponsor.tagline}</span>
+    </a>
+  );
+}
+
+function OpenSlot({ label, tier }: { label: string; tier: string }) {
   return (
     <a href="#tiers" className={`obsidianui-sponsor-slot obsidianui-sponsor-slot-${tier}`}>
       <span className="obsidianui-slot-label">
         <span>
           <Plus aria-hidden="true" />
-          {`Be the first ${name} sponsor`}
+          {label}
         </span>
         <span aria-hidden="true">
           <Plus />
@@ -260,7 +274,7 @@ export default function SponsorsPage() {
           </span>
           <div className="obsidianui-sponsor-hero-content">
             <motion.div {...heroMotion(0)} className="obsidianui-sponsor-hero-pill">
-              <HeroSponsorPill href="#tiers" text="Become the first sponsor" />
+              <HeroSponsorPill />
             </motion.div>
             <motion.h1 {...heroMotion(1)}>Sponsors</motion.h1>
             <motion.p {...heroMotion(2)}>
@@ -296,13 +310,16 @@ export default function SponsorsPage() {
           <span>Sponsors</span>
         </div>
         {tiers.map((tier) => {
-          const count = tier.id === "diamond" ? 2 : 3;
+          const diamond = tier.id === "diamond";
+          const openSlots = diamond ? 1 : 3;
+          const label = diamond ? `Become a ${tier.name} sponsor` : `Be the first ${tier.name} sponsor`;
           return (
             <div className="obsidianui-sponsor-group" key={tier.id}>
               <h2>{tier.name}</h2>
               <div className="obsidianui-sponsor-slot-row">
-                {Array.from({ length: count }, (_, i) => (
-                  <OpenSlot key={i} name={tier.name} tier={tier.id} />
+                {diamond && <DiamondSponsorSlot />}
+                {Array.from({ length: openSlots }, (_, i) => (
+                  <OpenSlot key={i} label={label} tier={tier.id} />
                 ))}
               </div>
             </div>
@@ -313,7 +330,7 @@ export default function SponsorsPage() {
       <section className="obsidianui-sponsor-container obsidianui-sponsor-platform">
         <div className="obsidianui-sponsor-group">
           <h2>Platform Sponsors</h2>
-          <span className="sr-only">Platform Partners - Vercel [ Hosting Sponsor ] & WinFloat [ Productivity Sponsor ]</span>
+          <span className="sr-only">Platform Partners - Vercel [ Hosting Sponsor ] & ServerOS [ Infra Sponsor ]</span>
           <p>Products that back ObsidianUI through their open-source programs.</p>
           <div className="obsidianui-sponsor-platform-grid">
             <div className="obsidianui-sponsor-platform-slot">
@@ -323,9 +340,9 @@ export default function SponsorsPage() {
             </a>
             </div>
             <div className="obsidianui-sponsor-platform-slot">
-            <a className="obsidianui-sponsor-platform-card" href={platformLinks.winfloat} target="_blank" rel="noopener" aria-label="WinFloat — Productivity Sponsor">
-              <WinFloatLogo />
-              <span>Productivity Sponsor</span>
+            <a className="obsidianui-sponsor-platform-card" href={diamondSponsor.href} target="_blank" rel="noopener" aria-label="ServerOS — Infra Sponsor">
+              <ServerOSLogo className="obsidianui-sponsor-serveros-logo" />
+              <span>Infra Sponsor</span>
             </a>
             </div>
           </div>

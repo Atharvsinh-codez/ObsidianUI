@@ -79,7 +79,7 @@ export const HeroSection = () => {
         />
 
         <div className="landing-intro landing-intro-sponsor relative z-10 flex justify-center px-4 pt-10 md:pt-0">
-          <HeroSponsorPill text="Become the first sponsor" />
+          <HeroSponsorPill />
         </div>
 
         {/* Hero Content */}
