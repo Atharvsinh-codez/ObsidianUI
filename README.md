@@ -28,6 +28,54 @@ ObsidianUI is React & Tailwind CSS Component Library featuring components, block
 
 </div>
 
+## Sponsors
+
+<div align="center">
+
+### Diamond Sponsor
+
+<a href="https://serveros.com/?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/sponsors/serveros-dark.svg" />
+    <img src=".github/sponsors/serveros-light.svg" alt="ServerOS" width="340" />
+  </picture>
+</a>
+
+<p>The operating layer for modern infrastructure</p>
+
+### Platform Sponsors
+
+<table>
+  <tr>
+    <td align="center" width="400">
+      <br />
+      <a href="https://vercel.com/?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset=".github/sponsors/vercel-dark.svg" />
+          <img src=".github/sponsors/vercel-light.svg" alt="Vercel" width="170" />
+        </picture>
+      </a>
+      <br /><br />
+      <sub>Hosting Sponsor</sub>
+    </td>
+    <td align="center" width="400">
+      <br />
+      <a href="https://serveros.com/?utm_source=obsidianui.dev&utm_medium=web&utm_campaign=obsidianui-sponsor">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset=".github/sponsors/serveros-dark.svg" />
+          <img src=".github/sponsors/serveros-light.svg" alt="ServerOS" width="170" />
+        </picture>
+      </a>
+      <br /><br />
+      <sub>Infra Sponsor</sub>
+    </td>
+  </tr>
+</table>
+
+[**Become a sponsor**](https://www.obsidianui.dev/sponsors)
+
+</div>
+
 ## What you can build
 
 - **Interactive components:** Preview each effect, read its usage guide, and install the complete source in your React project.
@@ -45,8 +93,8 @@ Made with Droid:
 - [Status Bars](https://www.obsidianui.dev/docs/status-bars)
 - [Discover Button](https://www.obsidianui.dev/docs/discover-button)
 - [Parallax Slider](https://www.obsidianui.dev/docs/parallax-slider)
-
-**Now cooking:** a **Dashboard** component, built with Factory. Coming soon.
+- [Analytics Dashboard](https://www.obsidianui.dev/docs/analytics-dashboard)
+- [Dashboard Shell](https://www.obsidianui.dev/docs/dashboard-shell)
 
 ### How the repository works with Droid
 
