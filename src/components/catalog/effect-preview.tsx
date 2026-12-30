@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { PreviewBoundary } from "@/components/site/preview-boundary";
 import { LoaderGooeyBlobs } from "@/components/ui/loaders-gooey-blobs";
 import { newEffects, type NewEffectSlug } from "./new-effects";
 
@@ -88,7 +89,7 @@ export function EffectPreview({ slug, compact = false }: { slug: NewEffectSlug; 
     }, []);
 
     return <div ref={frame} data-effect-preview={slug} className={cn("relative isolate w-full min-w-0 overflow-hidden rounded-lg bg-muted font-body [container-type:inline-size] [&_*]:[scrollbar-width:thin] [&_*]:[scrollbar-color:var(--border)_transparent]", compact ? "h-full" : "h-[400px]")} aria-label={`${effect.title} interactive preview`}>
-        {visible || hasBeenVisible ? <PreviewLoadGate compact={compact}><Effect slug={slug} compact={compact} /></PreviewLoadGate> : (
+        {visible || hasBeenVisible ? <PreviewBoundary><PreviewLoadGate compact={compact}><Effect slug={slug} compact={compact} /></PreviewLoadGate></PreviewBoundary> : (
             <div className="flex h-full items-center justify-center text-foreground">
                 <LoaderGooeyBlobs size={compact ? 16 : 20} />
             </div>
