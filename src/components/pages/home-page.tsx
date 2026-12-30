@@ -1,7 +1,10 @@
 import { HeroSection } from "@/components/landing/herosection";
 import { PlatformSponsors } from "@/components/landing/platform-sponsors";
-import { TestimonialsMarquee } from "@/components/landing/testimonials-marquee";
-import { ComponentsShowcase } from "@/components/landing/components-showcase";
+import { ComponentLibrary } from "@/components/landing/component-library";
+import { FeaturedComponents } from "@/components/landing/featured-components";
+import { FinalCta } from "@/components/landing/final-cta";
+import { LandingFAQ } from "@/components/landing/landing-faq";
+import { OpenSourceSection } from "@/components/landing/open-source-section";
 import { MobileNotification } from "@/components/landing/mobile-notification";
 import { siteAnnouncement } from "@/lib/site-announcement";
 
@@ -14,11 +17,17 @@ const Page = () => {
                 <p className="sr-only">{siteAnnouncement}</p>
                 <HeroSection />
 
-                <ComponentsShowcase />
+                <FeaturedComponents />
 
-                <TestimonialsMarquee />
+                <ComponentLibrary />
+
+                <OpenSourceSection />
 
                 <PlatformSponsors />
+
+                <LandingFAQ />
+
+                <FinalCta />
             </main>
         </div>
     );

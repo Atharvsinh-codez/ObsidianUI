@@ -10,7 +10,7 @@ const LaptopIcon = () => (
     <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
-        className="w-4 h-4"
+        className="size-4"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.5"
@@ -151,37 +151,37 @@ export const MobileNotification = () => {
     return (
         <div
             ref={notificationRef}
-            className="fixed top-24 right-4 z-[90] max-w-[calc(100vw-2rem)] touch-none"
+            className="fixed top-24 right-4 z-90 max-w-[calc(100vw-2rem)] touch-none"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
         >
-            <div className="relative flex items-center gap-3 pl-3 pr-2 py-3 rounded-[24px] bg-white/80 dark:bg-black/80 backdrop-blur-xl border border-neutral-200/50 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+            <div className="relative flex items-center gap-3 rounded-[24px] border border-neutral-200/50 bg-white/80 py-3 pr-2 pl-3 shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-xl dark:border-white/10 dark:bg-black/80 dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
                 {/* Icon Circle - White Background */}
-                <div className="flex-shrink-0 w-9 h-9 rounded-full bg-white border border-neutral-300 flex items-center justify-center shadow-sm">
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white shadow-sm">
                     <span className="text-neutral-900">
                         <LaptopIcon />
                     </span>
                 </div>
 
                 {/* Message */}
-                <p className="landing-copy text-xs font-medium leading-relaxed pr-2">
+                <p className="landing-copy pr-2 text-xs/relaxed font-medium">
                     For better experience visit from a desktop or laptop!
                 </p>
 
                 {/* Close Button */}
                 <button
                     onClick={() => dismissNotification('right')}
-                    className="flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-full bg-neutral-100 dark:bg-white/10 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-white/20 transition-colors"
+                    className="flex size-6 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-neutral-500 transition-colors hover:bg-neutral-200 dark:bg-white/10 dark:text-neutral-400 dark:hover:bg-white/20"
                     aria-label="Dismiss"
                 >
-                    <X className="w-3 h-3" />
+                    <X className="size-3" />
                 </button>
 
                 {/* Progress Bar */}
-                <div className="absolute bottom-0 left-6 right-6 h-[2px] rounded-full overflow-hidden bg-neutral-200 dark:bg-neutral-700">
+                <div className="absolute inset-x-6 bottom-0 h-[2px] overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-700">
                     <div
-                        className="h-full bg-neutral-600 dark:bg-white rounded-full origin-left"
+                        className="h-full origin-left rounded-full bg-neutral-600 dark:bg-white"
                         style={{
                             animation: "shrink-width 10s linear forwards",
                             animationPlayState: isPaused ? "paused" : "running",

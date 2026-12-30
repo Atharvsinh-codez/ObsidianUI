@@ -1,0 +1,32 @@
+.liquid-highlight {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding: 0.05em 0.35em;
+  /* Clips the liquid without moving the text baseline, which overflow: hidden would do. */
+  clip-path: inset(0 round 0.4em);
+  background: color-mix(in srgb, var(--landing-heading) 8%, transparent);
+  color: var(--landing-heading);
+  line-height: 1.25;
+  transition: color 300ms ease-out;
+}
+
+.liquid-highlight[data-active="true"] {
+  color: #0a1c3d;
+  transition-delay: 140ms;
+}
+
+.liquid-highlight-canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.liquid-highlight-canvas canvas { display: block; width: 100%; height: 100%; }
+
+/* Without WebGL there is no canvas, so the phrase falls back to a plain light blue fill. */
+.liquid-highlight[data-active="true"] .liquid-highlight-canvas:empty { background: #b9e0ff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-highlight { transition: none; }
+}

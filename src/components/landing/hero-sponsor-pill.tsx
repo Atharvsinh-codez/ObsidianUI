@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { diamondSponsor } from "@/lib/sponsors";
+import { cn } from "@/lib/utils";
+import { ArrowSwap } from "./arrow-swap";
 import "./hero-sponsor-pill.css";
 
 function ServerOSIcon() {
@@ -33,19 +34,17 @@ export function HeroSponsorPill({
       target={external ? "_blank" : undefined}
       rel={external ? "noopener" : undefined}
       data-size={size}
-      className={["hero-sponsor", className].filter(Boolean).join(" ")}
+      data-arrow-swap=""
+      className={cn("hero-sponsor", className)}
     >
       {text ? (
         <span className="hero-sponsor-name hero-sponsor-text">{text}</span>
       ) : (
-        <span className="hero-sponsor-name hero-sponsor-text hero-sponsor-credit">
+        <span className="hero-sponsor-credit hero-sponsor-name hero-sponsor-text">
           Backed by <ServerOSIcon /> {diamondSponsor.name}
         </span>
       )}
-      <span className="hero-sponsor-arrow" aria-hidden="true">
-        <ArrowUpRight className="hero-sponsor-arrow-out" strokeWidth={2} />
-        <ArrowUpRight className="hero-sponsor-arrow-in" strokeWidth={2} />
-      </span>
+      <ArrowSwap />
     </Link>
   );
 }

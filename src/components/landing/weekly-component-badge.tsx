@@ -76,7 +76,7 @@ export function WeeklyComponentBadge() {
             transition={transition}
           >
             <div className="absolute inset-x-2 top-2 h-0.5 rounded-full bg-muted" />
-            <div className="absolute left-2 top-4 h-0.5 w-7 rounded-full bg-muted" />
+            <div className="absolute top-4 left-2 h-0.5 w-7 rounded-full bg-muted" />
             <AnimatePresence>
               {open && (
                 <motion.div

@@ -3,27 +3,6 @@
   to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
-.landing-hero-watermark {
-  position: absolute;
-  bottom: -10%;
-  left: 50%;
-  z-index: 0;
-  color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
-  font-size: clamp(7rem, 18vw, 18.75rem);
-  font-weight: 400;
-  letter-spacing: -0.075em;
-  line-height: 1.15;
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
-  opacity: 0.1;
-  filter: blur(2px);
-  transform: translateX(-50%);
-  mask-image: linear-gradient(to bottom, transparent 0%, transparent 8%, rgb(0 0 0 / 0.2) 35%, rgb(0 0 0 / 0.7) 70%, black 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 8%, rgb(0 0 0 / 0.2) 35%, rgb(0 0 0 / 0.7) 70%, black 100%);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .landing-intro {
     animation: landing-intro 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -33,7 +12,27 @@
   .landing-intro-title { --intro-delay: 40ms; }
   .landing-intro-copy { --intro-delay: 100ms; }
   .landing-intro-actions { --intro-delay: 160ms; }
-  .landing-intro-sponsor { --intro-delay: 0ms; }
+  .landing-intro-agents { --intro-delay: 220ms; }
+  .landing-intro-showcases li.landing-tile {
+    animation: landing-intro 600ms cubic-bezier(0.22, 1, 0.36, 1) 280ms backwards;
+  }
+
+  .landing-intro-showcases li.landing-tile:nth-child(2) { animation-delay: 360ms; }
+  .landing-intro-showcases li.landing-tile:nth-child(3) { animation-delay: 440ms; }
+
+  .landing-reveal {
+    transition:
+      opacity 700ms cubic-bezier(0.32, 0.72, 0, 1) var(--reveal-delay, 0ms),
+      transform 700ms cubic-bezier(0.32, 0.72, 0, 1) var(--reveal-delay, 0ms);
+  }
+
+  /* Without JavaScript nothing would ever flip data-inview, so only hide when it can run. */
+  @media (scripting: enabled) {
+    .landing-reveal[data-inview="false"] {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
 
   .landing-typography .landing-arrow-link svg {
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -45,5 +44,77 @@
 
   .landing-typography .landing-arrow-link:active svg {
     transform: translateX(5px) scale(0.94);
+  }
+}
+
+/* Unveil: words focus one by one, then each tile opens out of a blur. Animations end without
+   leaving a clip or filter behind, so the live previews stay sharp and unclipped. */
+@keyframes landing-unveil-word {
+  from { opacity: 0; transform: translateY(0.45em) rotate(3deg); filter: blur(12px); }
+}
+
+@keyframes landing-unveil-tile {
+  from { opacity: 0; clip-path: inset(var(--unveil-from) round 28px); transform: translateY(var(--unveil-shift, 0)) scale(var(--unveil-scale, 1)); }
+  30% { opacity: 1; }
+  to { clip-path: inset(0 round 28px); transform: none; }
+}
+
+@keyframes landing-unveil-stage {
+  from { transform: scale(1.12); filter: blur(18px); }
+}
+
+@keyframes landing-unveil-body {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+}
+
+@keyframes landing-unveil-sheen {
+  from { background-position: 130% 0; opacity: 1; }
+  to { background-position: -30% 0; opacity: 0; }
+}
+
+[data-unveil="center"] { --unveil-from: 34% 30%; --unveil-shift: 56px; --unveil-scale: 0.94; }
+[data-unveil="left"] { --unveil-from: 0 100% 0 0; }
+[data-unveil="right"] { --unveil-from: 0 0 0 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-unveil-word { display: inline-block; transform-origin: 0 100%; }
+
+  .landing-unveil-words[data-inview="true"] .landing-unveil-word {
+    animation: landing-unveil-word 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--word) * 60ms) backwards;
+  }
+
+  [data-unveil][data-inview="true"] {
+    animation: landing-unveil-tile 1300ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+
+  [data-unveil][data-inview="true"] .landing-tile-stage {
+    animation: landing-unveil-stage 1300ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+
+  [data-unveil][data-inview="true"] .landing-tile-body {
+    animation: landing-unveil-body 800ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 450ms) backwards;
+  }
+
+  [data-unveil]::after {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.65) 50%, transparent 58%) 130% 0 / 250% 100% no-repeat;
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dark [data-unveil]::after { background-image: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.12) 50%, transparent 58%); }
+
+  [data-unveil][data-inview="true"]::after {
+    animation: landing-unveil-sheen 1500ms cubic-bezier(0.4, 0, 0.2, 1) calc(var(--reveal-delay, 0ms) + 250ms);
+  }
+
+  /* Without JavaScript nothing would ever flip data-inview, so only hide when it can run. */
+  @media (scripting: enabled) {
+    .landing-unveil-words[data-inview="false"] .landing-unveil-word,
+    [data-unveil][data-inview="false"] { opacity: 0; }
   }
 }

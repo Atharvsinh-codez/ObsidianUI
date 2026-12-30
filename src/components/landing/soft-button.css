@@ -1,0 +1,59 @@
+.soft-label {
+  position: relative;
+  display: inline-block;
+}
+
+/* The empty alternative text keeps the copy out of the accessible name. */
+.soft-label::after {
+  position: absolute;
+  inset: 0;
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  opacity: 0;
+}
+
+.soft-label > span { display: inline-block; }
+
+.soft-swap { display: inline-grid; }
+.soft-swap > span { grid-area: 1 / 1; text-align: left; }
+.soft-swap > [data-shown="false"] { opacity: 0; }
+
+@keyframes soft-button-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); filter: blur(8px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .soft-button {
+    --soft-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    transition: scale 200ms var(--soft-ease), background-color 300ms ease-out;
+  }
+
+  .soft-button:active { scale: 0.97; }
+
+  .soft-label > span,
+  .soft-label::after,
+  .soft-swap > span {
+    transition: opacity 420ms var(--soft-ease), transform 420ms var(--soft-ease), filter 420ms var(--soft-ease);
+  }
+
+  .soft-label::after { transform: translateY(65%); filter: blur(5px); }
+
+  .soft-swap > [data-shown="false"] { transform: translateY(40%); filter: blur(5px); }
+
+  .soft-button:focus-visible .soft-label > span { opacity: 0; transform: translateY(-65%); filter: blur(5px); }
+  .soft-button:focus-visible .soft-label::after { opacity: 1; transform: none; filter: blur(0); }
+
+  @media (hover: hover) {
+    .soft-button:hover .soft-label > span { opacity: 0; transform: translateY(-65%); filter: blur(5px); }
+    .soft-button:hover .soft-label::after { opacity: 1; transform: none; filter: blur(0); transition-delay: 90ms; }
+  }
+
+  /* On page load in the hero, and on scroll inside a panel. */
+  .landing-intro .soft-button,
+  .landing-reveal[data-inview="true"] .soft-button {
+    animation: soft-button-in 700ms var(--soft-ease) var(--soft-delay, 260ms) backwards;
+  }
+
+  .soft-button:nth-child(2) { --soft-delay: 350ms; }
+  .soft-button:nth-child(3) { --soft-delay: 440ms; }
+}

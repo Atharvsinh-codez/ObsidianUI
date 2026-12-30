@@ -13,7 +13,7 @@ const controls = vi.hoisted(() => ({
 // relying on animation frames or jsdom's incomplete layout implementation.
 vi.mock("motion/react", async () => {
   const React = await import("react");
-  const visualProps = new Set(["initial", "animate", "exit", "transition", "whileHover", "whileTap"]);
+  const visualProps = new Set(["initial", "animate", "exit", "transition", "variants", "whileHover", "whileTap"]);
   function nativeProps(props: Record<string, unknown>) {
     return Object.fromEntries(Object.entries(props).filter(([name]) => !visualProps.has(name)));
   }
@@ -25,6 +25,7 @@ vi.mock("motion/react", async () => {
           return React.createElement(Component, { ...nativeProps(props), ref });
         },
       ),
+      span: (props: Record<string, unknown>) => React.createElement("span", nativeProps(props)),
       div: React.forwardRef<HTMLDivElement, Record<string, unknown>>(function MotionDiv(props, ref) {
         return React.createElement("div", { ...nativeProps(props), ref });
       }),

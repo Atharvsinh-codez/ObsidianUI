@@ -1,7 +1,10 @@
 :root { --site-header-height: 52px; }
+/* The chrome is darker than the page, so the page's muted grey falls under 4.5:1 on it. */
+:root:not(.dark) .site-header { --muted-foreground: oklch(0.51 0 0); }
 .site-header { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; height: var(--site-header-height); overflow-x: clip; background: var(--site-chrome); color: var(--foreground); font-family: var(--font-geist), sans-serif; isolation: isolate; transition: background-color 220ms ease, color 220ms ease; }
 .site-header-panel { position: absolute; z-index: -2; inset: 6px 0 0 240px; border: 1px solid var(--border); border-right: 0; border-bottom: 0; border-radius: 14px 0 0 0; background: var(--background); transition: background-color 220ms ease, border-color 220ms ease; }
-.dark .site-header-panel { background: var(--site-chrome); }
+/* Docs pages sit on the chrome color instead of black. */
+.dark:has(.obsidian-docs) .site-header-panel { background: var(--site-chrome); }
 .site-header-left-join { position: absolute; z-index: -1; bottom: 0; left: -16px; width: 258px; height: 8px; pointer-events: none; }
 .site-header-curve { position: absolute; z-index: -1; top: 6.5px; right: 8.5px; width: 470px; height: 36px; overflow: visible; pointer-events: none; }
 .site-brand { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; width: 240px; padding: 0 20px 6px; font-family: var(--font-inter), sans-serif; font-size: 22px; font-weight: 400; font-style: normal; letter-spacing: -0.055em; }
@@ -13,6 +16,7 @@
 .site-header-navigation nav a, .site-templates { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 9px; border-radius: 999px; font-size: 12px; color: var(--muted-foreground); }
 .site-header-navigation nav a { border-radius: 8px; }
 .site-header-navigation a:hover, .site-header-navigation a[aria-current="page"], .site-templates:hover, .site-templates[aria-current="page"] { background: var(--accent); color: var(--foreground); }
+.dark .site-header-navigation a:hover, .dark .site-header-navigation a[aria-current="page"] { background: #1c1c1c; }
 .site-header-search button { width: 36px; height: 32px; justify-content: center; padding: 0; border-radius: 999px; }
 .site-header-search button > span, .site-header-search button > kbd { display: none; }
 .site-header-actions { display: flex; flex-shrink: 0; align-items: center; justify-content: flex-end; gap: 8px; align-self: flex-start; height: 38px; padding: 6px 18px 0 0; }

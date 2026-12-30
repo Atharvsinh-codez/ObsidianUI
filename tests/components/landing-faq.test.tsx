@@ -1,12 +1,20 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LandingFAQ } from "@/components/landing/landing-faq";
 
 describe("ObsidianUI landing FAQ", () => {
+  beforeEach(() => {
+    vi.stubGlobal("IntersectionObserver", class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    });
+  });
+
   it("shows product-specific groups with every answer initially collapsed", () => {
     render(<LandingFAQ />);
-    const faq = screen.getByRole("region", { name: "Frequently Asked Questions" });
+    const faq = screen.getByRole("region", { name: "Good questions. Clear answers." });
     expect(faq).toHaveAttribute("id", "faq");
     for (const name of ["Open Source", "Components", "Support"]) {
       expect(within(faq).getByRole("heading", { level: 3, name })).toBeVisible();

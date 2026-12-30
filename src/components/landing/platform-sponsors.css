@@ -1,11 +1,11 @@
 .landing-platform-sponsors {
   width: 100%;
-  padding: 6rem 1.5rem 7rem;
+  padding: 4.5rem 2.25rem;
 }
 
 .landing-platform-sponsors-inner {
   width: 100%;
-  max-width: 72rem;
+  max-width: 73rem;
   margin-inline: auto;
 }
 
@@ -23,7 +23,7 @@
   gap: 1.5rem;
   margin-top: 2.5rem;
   padding: 2.5rem 2rem;
-  border-radius: 32px;
+  border-radius: 28px;
   background: #f5f5f7;
   color: var(--muted-foreground);
   font-family: var(--font-inter), "Inter Fallback", sans-serif;
@@ -88,11 +88,11 @@
 
 .landing-platform-sponsor-title {
   margin: 0;
-  color: var(--foreground);
+  color: var(--landing-heading, var(--foreground));
   font-family: var(--font-inter), "Inter Fallback", sans-serif;
-  font-size: clamp(2rem, 4.5vw, 2.75rem);
-  font-weight: 600;
-  letter-spacing: -0.045em;
+  font-size: clamp(1.875rem, 4.5vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
   line-height: 1.15;
 }
 
@@ -141,7 +141,7 @@
   justify-content: center;
   gap: 1.5rem;
   padding: 2.25rem 2rem;
-  border-radius: 32px 0 0 32px;
+  border-radius: 28px 0 0 28px;
   background: #f5f5f7;
   color: var(--foreground);
   text-decoration: none;
@@ -157,10 +157,10 @@
 }
 
 .landing-platform-sponsor-slot:last-child .landing-platform-sponsor-card {
-  border-radius: 0 32px 32px 0;
+  border-radius: 0 28px 28px 0;
 }
 
-.landing-platform-sponsor-card > .obsidianui-sponsor-vercel-logo {
+.landing-platform-sponsor-card > svg {
   display: block;
   width: min(100%, 261px);
   height: auto;
@@ -170,27 +170,19 @@
 .landing-platform-sponsor-card > span:last-child {
   color: var(--muted-foreground);
   font-family: var(--font-inter), "Inter Fallback", sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.landing-platform-sponsor-serveros {
-  width: min(100%, 261px);
-  height: auto;
-  flex-shrink: 0;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
 .landing-platform-sponsor-slot:focus-within .landing-platform-sponsor-card {
   transform: translateX(var(--platform-shift)) scale(0.98);
-  border-radius: 32px;
+  border-radius: 28px;
 }
 
 @media (hover: hover) {
   .landing-platform-sponsor-slot:hover .landing-platform-sponsor-card {
     transform: translateX(var(--platform-shift)) scale(0.98);
-    border-radius: 32px;
+    border-radius: 28px;
     box-shadow: 0 16px 32px -24px rgb(0 0 0 / 0.3);
   }
 
@@ -209,7 +201,7 @@
 
 @media (max-width: 639px) {
   .landing-platform-sponsors {
-    padding: 4rem 1.25rem 5rem;
+    padding: 3.5rem 1.25rem;
   }
 
   .landing-platform-sponsor-grid {
@@ -217,12 +209,12 @@
   }
 
   .landing-platform-sponsor-card {
-    border-radius: 32px 32px 0 0;
+    border-radius: 28px 28px 0 0;
     padding: 2rem 1.5rem;
   }
 
   .landing-platform-sponsor-slot:last-child .landing-platform-sponsor-card {
-    border-radius: 0 0 32px 32px;
+    border-radius: 0 0 28px 28px;
   }
 
   .landing-platform-sponsor-slot:last-child::before {
@@ -232,7 +224,7 @@
   }
 
   .landing-platform-sponsor-slot:is(:hover, :focus-within) .landing-platform-sponsor-card {
-    border-radius: 32px;
+    border-radius: 28px;
   }
 }
 
@@ -248,5 +240,5 @@
 }
 
 .landing-platform-sponsor-slot:only-child .landing-platform-sponsor-card {
-  border-radius: 32px;
+  border-radius: 28px;
 }

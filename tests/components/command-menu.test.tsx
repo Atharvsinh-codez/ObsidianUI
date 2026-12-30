@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const controls = vi.hoisted(() => ({ push: vi.fn(), setTheme: vi.fn(), reducedMotion: false }));
 
@@ -24,12 +24,56 @@ async function openSearch() {
 }
 
 describe("animated command menu", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   beforeEach(() => {
     controls.push.mockClear();
     controls.setTheme.mockClear();
     controls.reducedMotion = false;
     // cmdk scrolls the selected result into view; jsdom has no layout scrolling.
     HTMLElement.prototype.scrollIntoView = vi.fn();
+    const store = new Map<string, string>();
+    vi.stubGlobal("localStorage", { getItem: (key: string) => store.get(key) ?? null, setItem: (key: string, value: string) => store.set(key, value) });
+  });
+
+  it("ranks a name that starts with the search first, and forgives a dropped letter", async () => {
+    render(<CommandMenu />);
+    const { user, input } = await openSearch();
+    await user.type(input, "dash");
+    expect(screen.getAllByRole("option").map(option => option.getAttribute("aria-label"))).toEqual(["Dashboard Shell", "Analytics Dashboard"]);
+    expect(screen.getByRole("status")).toHaveTextContent("2 results");
+    await user.clear(input);
+    await user.type(input, "dashbord");
+    expect(screen.getAllByRole("option")).toHaveLength(2);
+  });
+
+  it("finds a component by what it does", async () => {
+    render(<CommandMenu />);
+    const { user, input } = await openSearch();
+    await user.type(input, "uptime");
+    expect(screen.getByRole("option")).toHaveAccessibleName("Status Bars");
+  });
+
+  it("explains an empty search and closes from the esc button", async () => {
+    render(<CommandMenu />);
+    const { user, trigger, input } = await openSearch();
+    await user.type(input, "zzzz");
+    expect(screen.queryByRole("option")).not.toBeInTheDocument();
+    expect(screen.getByText(/Nothing matches/)).toHaveTextContent("zzzz");
+    await user.click(screen.getByRole("button", { name: "Close search" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("offers the last opened component when search opens again", async () => {
+    render(<CommandMenu />);
+    const first = await openSearch();
+    expect(screen.queryByText("Recent")).not.toBeInTheDocument();
+    await first.user.type(first.input, "prism{Enter}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await openSearch();
+    expect(screen.getByText("Recent")).toBeInTheDocument();
+    expect(screen.getAllByRole("option")[0]).toHaveAccessibleName("v-prism");
   });
 
   it("focuses search, traps Tab, then restores trigger focus after Escape", async () => {
