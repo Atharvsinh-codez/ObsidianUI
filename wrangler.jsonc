@@ -6,6 +6,8 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // esbuild's name helper is missing in the browser, so it breaks the theme script that next-themes inlines.
+  "keep_names": false,
   // Zone routes run on the existing proxied DNS records; the apex record must be proxied (orange cloud).
   "routes": [
     { "pattern": "www.obsidianui.dev/*", "zone_name": "obsidianui.dev" },
