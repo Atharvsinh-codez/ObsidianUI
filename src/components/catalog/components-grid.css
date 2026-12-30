@@ -122,6 +122,11 @@
   background: var(--muted);
 }
 
+/* Full-page components keep the wheel to themselves; inside a card it has to pass on to the page. */
+.component-showcase-media [class][class] {
+  overscroll-behavior: auto;
+}
+
 .component-showcase-media [data-effect-preview] {
   border-radius: 0;
 }
