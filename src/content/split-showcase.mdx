@@ -17,11 +17,11 @@ A split showcase component with two interactive partner cards separated by a dot
   }
   code={`import { SplitShowcase } from '@/components/block/split-showcase'
 
-export function Demo() {
-  return (
-    <SplitShowcase />
-  )
-}`}
+  export function Demo() {
+    return (
+      <SplitShowcase />
+    )
+  }`}
 />
 
 ## Install using CLI
@@ -37,11 +37,11 @@ export function Demo() {
 <Dependencies step={2} title="Add util file">
     <p className="text-[13px] text-muted-foreground mt-2 mb-4">Create a file <code className="text-foreground font-mono text-xs bg-neutral-100 dark:bg-[#161616] border border-neutral-200 dark:border-neutral-800 px-2 py-1 rounded-md">lib/utils.ts</code>:</p>
     <CodeBlock language="tsx" code={`import { ClassValue, clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+  import { twMerge } from 'tailwind-merge';
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}`} />
+  export function cn(...inputs: ClassValue[]) {
+    return twMerge(clsx(inputs));
+  }`} />
 </Dependencies>
 
 <Dependencies step={3} title="Copy the source code" source="split-showcase">

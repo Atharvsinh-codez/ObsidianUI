@@ -13,12 +13,12 @@ import { ParallaxSlider } from '@/components/block/parallax-slider'
 
 // Portrait 9:16 frames
 export function Demo() {
-return <ParallaxSlider />
+  return <ParallaxSlider />
 }
 
 // Full image 16:9 frames
 export function FullImageDemo() {
-return <ParallaxSlider orientation="landscape" />
+  return <ParallaxSlider orientation="landscape" />
 }
 ```
 

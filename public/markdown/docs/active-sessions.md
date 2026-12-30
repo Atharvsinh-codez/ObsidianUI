@@ -16,18 +16,18 @@ Try it below. Each sign-out waits briefly, like a real request, and **Restore de
 import { ActiveSessions, type ActiveSession } from '@/components/block/active-sessions'
 
 const sessions: ActiveSession[] = [
-{ id: 'macbook', device: 'laptop', browser: 'Arc', os: 'macOS', location: 'Ahmedabad, India', ip: '203.0.113.24', lastActiveAt: Date.now(), current: true },
-{ id: 'windows-desktop', device: 'desktop', browser: 'Chrome', os: 'Windows 11', location: 'Mumbai, India', ip: '198.51.100.73', lastActiveAt: Date.now() - 2 * 60_000 },
-{ id: 'linux-laptop', device: 'laptop', browser: 'Firefox', os: 'Linux', location: 'Berlin, Germany', ip: '192.0.2.158', lastActiveAt: Date.now() - 26 * 3_600_000, flag: 'New location' },
+  { id: 'macbook', device: 'laptop', browser: 'Arc', os: 'macOS', location: 'Ahmedabad, India', ip: '203.0.113.24', lastActiveAt: Date.now(), current: true },
+  { id: 'windows-desktop', device: 'desktop', browser: 'Chrome', os: 'Windows 11', location: 'Mumbai, India', ip: '198.51.100.73', lastActiveAt: Date.now() - 2 * 60_000 },
+  { id: 'linux-laptop', device: 'laptop', browser: 'Firefox', os: 'Linux', location: 'Berlin, Germany', ip: '192.0.2.158', lastActiveAt: Date.now() - 26 * 3_600_000, flag: 'New location' },
 ]
 
 export function Demo() {
-return (
-  <ActiveSessions
-    defaultSessions={sessions}
-    onRevoke={session => fetch('/api/sessions/' + session.id, { method: 'DELETE' })}
-  />
-)
+  return (
+    <ActiveSessions
+      defaultSessions={sessions}
+      onRevoke={session => fetch('/api/sessions/' + session.id, { method: 'DELETE' })}
+    />
+  )
 }
 ```
 

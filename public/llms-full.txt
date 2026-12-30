@@ -1146,9 +1146,9 @@ Create or update your `postcss.config.mjs` file:
 
 ```javascript
 export default {
-plugins: {
-  "@tailwindcss/postcss": {},
-},
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
 };
 ```
 
@@ -1180,7 +1180,7 @@ import { ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
-return twMerge(clsx(inputs));
+  return twMerge(clsx(inputs));
 }
 ```
 
@@ -1211,9 +1211,9 @@ Add the Obsidian UI registry to your project's `components.json` file.
 
 ```json
 {
-"registries": {
-  "@obsidian": "https://www.obsidianui.dev/r/{name}.json"
-}
+  "registries": {
+    "@obsidian": "https://www.obsidianui.dev/r/{name}.json"
+  }
 }
 ```
 
@@ -1254,18 +1254,18 @@ Try it below. Each sign-out waits briefly, like a real request, and **Restore de
 import { ActiveSessions, type ActiveSession } from '@/components/block/active-sessions'
 
 const sessions: ActiveSession[] = [
-{ id: 'macbook', device: 'laptop', browser: 'Arc', os: 'macOS', location: 'Ahmedabad, India', ip: '203.0.113.24', lastActiveAt: Date.now(), current: true },
-{ id: 'windows-desktop', device: 'desktop', browser: 'Chrome', os: 'Windows 11', location: 'Mumbai, India', ip: '198.51.100.73', lastActiveAt: Date.now() - 2 * 60_000 },
-{ id: 'linux-laptop', device: 'laptop', browser: 'Firefox', os: 'Linux', location: 'Berlin, Germany', ip: '192.0.2.158', lastActiveAt: Date.now() - 26 * 3_600_000, flag: 'New location' },
+  { id: 'macbook', device: 'laptop', browser: 'Arc', os: 'macOS', location: 'Ahmedabad, India', ip: '203.0.113.24', lastActiveAt: Date.now(), current: true },
+  { id: 'windows-desktop', device: 'desktop', browser: 'Chrome', os: 'Windows 11', location: 'Mumbai, India', ip: '198.51.100.73', lastActiveAt: Date.now() - 2 * 60_000 },
+  { id: 'linux-laptop', device: 'laptop', browser: 'Firefox', os: 'Linux', location: 'Berlin, Germany', ip: '192.0.2.158', lastActiveAt: Date.now() - 26 * 3_600_000, flag: 'New location' },
 ]
 
 export function Demo() {
-return (
-  <ActiveSessions
-    defaultSessions={sessions}
-    onRevoke={session => fetch('/api/sessions/' + session.id, { method: 'DELETE' })}
-  />
-)
+  return (
+    <ActiveSessions
+      defaultSessions={sessions}
+      onRevoke={session => fetch('/api/sessions/' + session.id, { method: 'DELETE' })}
+    />
+  )
 }
 ```
 
@@ -2685,7 +2685,7 @@ function ArtGalleryScene({ images, items, cellSize, zoomLevel, showHint, reduced
         </div>
       ) : null}
       {ready && showHint ? (
-        <div className="pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-white/20">
+        <div className="pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-white/60">
           drag to explore
         </div>
       ) : null}
@@ -2880,7 +2880,7 @@ A rounded call-to-action with an arrow circle that expands across the label on h
 import { DiscoverButton } from '@/components/block/discover-button'
 
 export function Demo() {
-return <DiscoverButton href="/components" />
+  return <DiscoverButton href="/components" />
 }
 ```
 
@@ -3607,11 +3607,11 @@ An animated text component where each character flips and rotates on hover. Crea
 import FlipText from '@/components/block/flip-text'
 
 export function Demo() {
-return (
-  <FlipText className="text-4xl font-bold">
-    Hover Me
-  </FlipText>
-)
+  return (
+    <FlipText className="text-4xl font-bold">
+      Hover Me
+    </FlipText>
+  )
 }
 ```
 
@@ -3805,15 +3805,15 @@ A stunning hover-based image preview component. When users hover over project ti
 import { HoverImg } from '@/components/block/hover-img'
 
 export function Demo() {
-return (
-  <HoverImg
-    projects={[
-      { title: "Shree Krishna", label: "The Supreme Personality of Godhead", imageSrc: "/cdn/hover-img/hover-img-img01-alt.jpg?v=3" },
-      { title: "Radha Krishna", label: "The Divine Couple", imageSrc: "/cdn/hover-img/hover-img-img02.jpg?v=3" },
-      { title: "Divine Love", label: "Eternal Bond", imageSrc: "/cdn/hover-img/hover-img-img03.jpg?v=3" },
-    ]}
-  />
-)
+  return (
+    <HoverImg
+      projects={[
+        { title: "Shree Krishna", label: "The Supreme Personality of Godhead", imageSrc: "/cdn/hover-img/hover-img-img01-alt.jpg?v=3" },
+        { title: "Radha Krishna", label: "The Divine Couple", imageSrc: "/cdn/hover-img/hover-img-img02.jpg?v=3" },
+        { title: "Divine Love", label: "Eternal Bond", imageSrc: "/cdn/hover-img/hover-img-img03.jpg?v=3" },
+      ]}
+    />
+  )
 }
 ```
 
@@ -4204,12 +4204,12 @@ import { ParallaxSlider } from '@/components/block/parallax-slider'
 
 // Portrait 9:16 frames
 export function Demo() {
-return <ParallaxSlider />
+  return <ParallaxSlider />
 }
 
 // Full image 16:9 frames
 export function FullImageDemo() {
-return <ParallaxSlider orientation="landscape" />
+  return <ParallaxSlider orientation="landscape" />
 }
 ```
 
@@ -4969,9 +4969,9 @@ A split showcase component with two interactive partner cards separated by a dot
 import { SplitShowcase } from '@/components/block/split-showcase'
 
 export function Demo() {
-return (
-  <SplitShowcase />
-)
+  return (
+    <SplitShowcase />
+  )
 }
 ```
 
@@ -5301,16 +5301,16 @@ The preview starts on August 1 and adds a new bar each day at UTC midnight.
 import { fillStatusDays, StatusBars, useStatusToday } from '@/components/block/status-bars'
 
 const incidents = [
-{ date: '2026-08-19', downtime: 23, incidents: [{ title: 'Registry deploy rolled back', minutes: 23 }] },
-{ date: '2026-09-21', degraded: 6, incidents: [{ title: 'Elevated error rate', minutes: 6 }] },
+  { date: '2026-08-19', downtime: 23, incidents: [{ title: 'Registry deploy rolled back', minutes: 23 }] },
+  { date: '2026-09-21', degraded: 6, incidents: [{ title: 'Elevated error rate', minutes: 6 }] },
 ]
 
 export function Demo() {
-const today = useStatusToday()
-if (!today) return <StatusBars label="Component registry" days={[]} loading />
+  const today = useStatusToday()
+  if (!today) return <StatusBars label="Component registry" days={[]} loading />
 
-const days = fillStatusDays('2026-08-01', today, incidents)
-return <StatusBars label="Component registry" days={days} maxDays={days.length} />
+  const days = fillStatusDays('2026-08-01', today, incidents)
+  return <StatusBars label="Component registry" days={days} maxDays={days.length} />
 }
 ```
 
@@ -7098,11 +7098,11 @@ Open the preview full screen to see the docked details panel. In containers narr
 import { AnalyticsDashboard } from '@/components/block/analytics-dashboard'
 
 export function Demo() {
-return (
-  <div className="h-dvh">
-    <AnalyticsDashboard />
-  </div>
-)
+  return (
+    <div className="h-dvh">
+      <AnalyticsDashboard />
+    </div>
+  )
 }
 ```
 
@@ -12674,11 +12674,11 @@ The preview is the ready-made `/dashboard` page described below. Select rows to 
 import { DashboardShellPage } from '@/components/block/dashboard-shell-page'
 
 export default function DashboardPage() {
-return (
-  <div className="h-dvh">
-    <DashboardShellPage />
-  </div>
-)
+  return (
+    <div className="h-dvh">
+      <DashboardShellPage />
+    </div>
+  )
 }
 ```
 
@@ -12970,7 +12970,7 @@ Installation target: `@components/block/dashboard-shell.css`
   --obsidian-dashboard-shell-border-strong: #d6d6d6;
   --obsidian-dashboard-shell-foreground: #161616;
   --obsidian-dashboard-shell-text-muted: #5c5c5c;
-  --obsidian-dashboard-shell-text-subtle: #737373;
+  --obsidian-dashboard-shell-text-subtle: #6b6b6b;
   /* Duotone icons draw their second layer at 30% of this color, so one dark value gives black and grey. */
   --obsidian-dashboard-shell-icon: #161616;
   --obsidian-dashboard-shell-hover: rgb(0 0 0 / 0.045);

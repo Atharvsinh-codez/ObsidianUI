@@ -17,10 +17,10 @@ export function VPrismSettings() {
             <dt className="min-w-0 font-mono text-xs font-medium text-foreground sm:text-sm">
               {setting.name}
             </dt>
-            <dd className="col-span-2 text-sm leading-6 text-muted-foreground md:col-span-1">
+            <dd className="col-span-2 text-sm/6 text-muted-foreground md:col-span-1">
               {setting.description}
             </dd>
-            <dd className="col-start-2 row-start-1 self-start whitespace-nowrap rounded-lg border border-border bg-muted/50 px-2.5 py-1 text-xs text-muted-foreground md:col-auto md:row-auto md:self-center">
+            <dd className="col-start-2 row-start-1 self-start rounded-lg border border-border bg-muted/50 px-2.5 py-1 text-xs whitespace-nowrap text-muted-foreground md:col-auto md:row-auto md:self-center">
               {setting.range}
             </dd>
           </div>

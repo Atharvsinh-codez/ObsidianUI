@@ -12,9 +12,9 @@ Add the Obsidian UI registry to your project's `components.json` file.
 
 ```json
 {
-"registries": {
-  "@obsidian": "https://www.obsidianui.dev/r/{name}.json"
-}
+  "registries": {
+    "@obsidian": "https://www.obsidianui.dev/r/{name}.json"
+  }
 }
 ```
 

@@ -12,7 +12,7 @@ A rounded call-to-action with an arrow circle that expands across the label on h
 import { DiscoverButton } from '@/components/block/discover-button'
 
 export function Demo() {
-return <DiscoverButton href="/components" />
+  return <DiscoverButton href="/components" />
 }
 ```
 

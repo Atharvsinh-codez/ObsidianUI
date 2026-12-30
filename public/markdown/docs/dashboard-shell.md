@@ -17,11 +17,11 @@ The preview is the ready-made `/dashboard` page described below. Select rows to 
 import { DashboardShellPage } from '@/components/block/dashboard-shell-page'
 
 export default function DashboardPage() {
-return (
-  <div className="h-dvh">
-    <DashboardShellPage />
-  </div>
-)
+  return (
+    <div className="h-dvh">
+      <DashboardShellPage />
+    </div>
+  )
 }
 ```
 
@@ -313,7 +313,7 @@ Installation target: `@components/block/dashboard-shell.css`
   --obsidian-dashboard-shell-border-strong: #d6d6d6;
   --obsidian-dashboard-shell-foreground: #161616;
   --obsidian-dashboard-shell-text-muted: #5c5c5c;
-  --obsidian-dashboard-shell-text-subtle: #737373;
+  --obsidian-dashboard-shell-text-subtle: #6b6b6b;
   /* Duotone icons draw their second layer at 30% of this color, so one dark value gives black and grey. */
   --obsidian-dashboard-shell-icon: #161616;
   --obsidian-dashboard-shell-hover: rgb(0 0 0 / 0.045);

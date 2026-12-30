@@ -12,7 +12,7 @@
   --popover: var(--background);
   --popover-foreground: var(--foreground);
   --muted: oklch(0.967 0 0);
-  --muted-foreground: oklch(0.556 0.008 84.559);
+  --muted-foreground: oklch(0.51 0.008 84.559);
   --accent: oklch(0.935 0 0);
   --accent-foreground: var(--foreground);
   --border: oklch(0.915 0 0);
@@ -95,13 +95,15 @@
 .obsidian-parallax-slider.parallax-slider-docs-preview { --obsidian-parallax-space: 2rem; }
 .docs-document .nextra-breadcrumb { display: none; }
 .docs-code-block .nextra-code { margin-top: 0; }
+.docs-document #main-content:focus { outline: none; }
+.docs-document #main-content > p + [data-slot="code-card"] { margin-top: 20px; }
+/* Two of GitHub's token colours are under 4.5:1 on this panel. */
+html:not(.dark) .docs-code-block [style*="--shiki-light:#E36209"] { --shiki-light: #b45309 !important; }
+.dark .docs-code-block [style*="--shiki-dark:#6A737D"] { --shiki-dark: #8b949e !important; }
 .docs-code-card .nextra-code pre { margin: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--background); box-shadow: none; }
 .docs-code-card .nextra-code > div:first-child { min-height: 40px; height: auto; padding: 8px 12px 12px; border: 0; background: transparent; color: var(--muted-foreground); }
 .docs-code-block-nested .nextra-code pre { border: 0; background: transparent; box-shadow: none; padding-block: 8px 12px; }
 .docs-code-block-nested .nextra-code pre [data-line] { padding-inline: 0; }
-.docs-source-card .nextra-code pre { border: 0; background: transparent; box-shadow: none; padding-block: 8px 12px; }
-.docs-source-card .nextra-code pre [data-line] { padding-inline: 0; }
-.docs-source-card .nextra-code { margin-top: 0; }
 .docs-document :is(.nextra-code pre, .overflow-x-auto) { scrollbar-width: thin; scrollbar-color: var(--docs-code-scrollbar) transparent; }
 @supports selector(::-webkit-scrollbar) {
   .docs-document :is(.nextra-code pre, .overflow-x-auto) { scrollbar-width: auto; scrollbar-color: auto; }
@@ -158,7 +160,10 @@
   .docs-sidebar-toggle:active, .docs-nav-link:active .docs-nav-pill { transform: none; }
 }
 
-.docs-friends { margin: 0; padding: 16px 24px; color: var(--muted-foreground); font-size: 12px; text-align: center; }
+.docs-document article > .nextra-border a { color: var(--muted-foreground); font-size: 15px; }
+.docs-document article > .nextra-border a:hover { color: var(--foreground); }
+
+.docs-friends { margin: 0; padding: 16px 24px; background: var(--sidebar); color: var(--muted-foreground); font-size: 12px; text-align: center; }
 .docs-friends a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .docs-friends a:hover { color: var(--foreground); }
 

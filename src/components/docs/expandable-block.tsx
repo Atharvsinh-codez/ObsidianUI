@@ -72,7 +72,7 @@ export function ExpandableBlock({
                     {hasOverflow && !isExpanded && (
                         <motion.div
                             aria-hidden="true"
-                            className="docs-expandable-fade pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background via-background/85 to-transparent"
+                            className="docs-expandable-fade pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-background via-background/85 to-transparent"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}

@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const controls = vi.hoisted(() => ({ pathname: "/docs/dashboard-shell" }));
 vi.mock("next/navigation", () => ({ usePathname: () => controls.pathname }));
 
-import { DocsNavigation } from "@/components/docs/docs-workspace";
+import { DocsNavigation } from "@/components/docs/docs-navigation";
 import { NEW_COMPONENT_SLUGS } from "@/components/docs/use-new-component-visits";
 
 const STORAGE_KEY = "obsidianui:seen-new-components:v1";
