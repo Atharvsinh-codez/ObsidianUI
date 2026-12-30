@@ -57,7 +57,6 @@
 .docs-sidebar-toggle-icons { display: grid; width: 16px; height: 16px; }
 .docs-sidebar-toggle-icon { grid-area: 1 / 1; opacity: 0; filter: blur(2px); transform: scale(0.25); stroke-width: 1.5; transition: opacity 250ms, filter 250ms, transform 250ms var(--docs-motion-ease); }
 .docs-sidebar-toggle-icon.is-visible { opacity: 1; filter: blur(0); transform: scale(1); }
-/* Sidebar navigation styled after dashboardcn, MIT, Copyright (c) 2026 dashboardcn contributors. */
 .docs-sidebar-content { position: relative; display: flex; flex: 1; flex-direction: column; width: 240px; min-height: 0; visibility: visible; transition: visibility 0s; }
 .docs-sidebar-content[aria-hidden="true"] { visibility: hidden; pointer-events: none; transition-delay: 180ms; }
 .docs-sidebar-content .docs-nav-group { opacity: 1; transform: translateX(0); transition: opacity 180ms, transform 180ms var(--docs-motion-ease); transition-delay: calc(var(--docs-group-index, 1) * 40ms); }
