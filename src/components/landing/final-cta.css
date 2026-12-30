@@ -1,0 +1,34 @@
+.landing-section.landing-final-section { padding-block-end: 5rem; }
+
+.landing-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 5rem 1.25rem;
+  border-radius: 28px;
+  background: #191715;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  text-align: center;
+}
+
+.landing-final-title {
+  max-width: 20ch;
+  margin: 0 auto;
+  color: #fff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.landing-final-copy {
+  max-width: 44ch;
+  margin: 1rem auto 0;
+  color: rgb(255 255 255 / 0.7);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}

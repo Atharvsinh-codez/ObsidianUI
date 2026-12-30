@@ -1,0 +1,33 @@
+.arrow-swap {
+  --arrow-size: 1.125rem;
+  position: relative;
+  display: inline-block;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  flex: none;
+  overflow: hidden;
+}
+
+.arrow-swap-sm { --arrow-size: 1rem; }
+
+.arrow-swap svg {
+  position: absolute;
+  inset: 0;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  transition: translate 300ms ease-out;
+}
+
+.arrow-swap-in { translate: calc(var(--arrow-size) * -1) var(--arrow-size); }
+
+[data-arrow-swap]:is(:focus-visible, :has(:focus-visible)) .arrow-swap-out { translate: var(--arrow-size) calc(var(--arrow-size) * -1); }
+[data-arrow-swap]:is(:focus-visible, :has(:focus-visible)) .arrow-swap-in { translate: 0 0; }
+
+@media (hover: hover) {
+  [data-arrow-swap]:hover .arrow-swap-out { translate: var(--arrow-size) calc(var(--arrow-size) * -1); }
+  [data-arrow-swap]:hover .arrow-swap-in { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-swap svg { transition: none; }
+}

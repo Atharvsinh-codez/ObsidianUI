@@ -14,7 +14,7 @@ describe("site footer", () => {
     render(<Footer />);
     const navigation = screen.getByRole("navigation", { name: "Footer" });
     expect(within(navigation).getAllByRole("heading").map(heading => heading.textContent))
-      .toEqual(["Product", "Socials", "Open Source", "Get started", "Legal"]);
+      .toEqual(["Product", "Socials", "Open Source", "Get started", "Friends", "Legal"]);
     expect(screen.getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms");
     expect(screen.getByRole("link", { name: "Refund policy" })).toHaveAttribute("href", "/terms#refunds");
     expect(screen.getByRole("link", { name: "Cancellation" })).toHaveAttribute("href", "/terms#cancellation");
@@ -29,7 +29,9 @@ describe("site footer", () => {
       expect(link.getAttribute("href")).not.toBe("#");
       if (link.getAttribute("href")?.startsWith("https://")) {
         expect(link).toHaveAttribute("target", "_blank");
-        expect(link).toHaveAttribute("rel", "noopener noreferrer");
+        const isFriend = link.closest(".site-footer-column")?.querySelector("h2")?.textContent === "Friends";
+        const keepsReferrer = isFriend || link.classList.contains("hero-sponsor");
+        expect(link).toHaveAttribute("rel", keepsReferrer ? "noopener" : "noopener noreferrer");
       }
     }
     expect(screen.queryByText("Anywhere")).not.toBeInTheDocument();

@@ -96,40 +96,13 @@
   letter-spacing: -0.015em;
 }
 
-/* Two stacked arrows: one leaves up-right while its twin slides in from bottom-left. */
-.hero-sponsor-arrow {
-  position: relative;
-  display: inline-block;
-  width: 15px;
-  height: 15px;
-  overflow: hidden;
+.hero-sponsor .arrow-swap {
+  --arrow-size: 15px;
   color: var(--sponsor-label);
   transition: color 200ms ease-out;
 }
 
-.hero-sponsor-arrow svg {
-  position: absolute;
-  inset: 0;
-  width: 15px;
-  height: 15px;
-  transition: translate 300ms ease-out;
-}
-
-.hero-sponsor-arrow-in {
-  translate: -15px 15px;
-}
-
-.hero-sponsor:is(:hover, :focus-visible) .hero-sponsor-arrow {
-  color: var(--sponsor-name);
-}
-
-.hero-sponsor:is(:hover, :focus-visible) .hero-sponsor-arrow-out {
-  translate: 15px -15px;
-}
-
-.hero-sponsor:is(:hover, :focus-visible) .hero-sponsor-arrow-in {
-  translate: 0 0;
-}
+.hero-sponsor:is(:hover, :focus-visible) .arrow-swap { color: var(--sponsor-name); }
 
 .hero-sponsor .hero-sponsor-text {
   font-weight: 500;
@@ -148,29 +121,9 @@
   letter-spacing: -0.01em;
 }
 
-.hero-sponsor[data-size="sm"] .hero-sponsor-arrow,
-.hero-sponsor[data-size="sm"] .hero-sponsor-arrow svg {
-  width: 13px;
-  height: 13px;
-}
-
-.hero-sponsor[data-size="sm"] .hero-sponsor-arrow-in {
-  translate: -13px 13px;
-}
-
-.hero-sponsor[data-size="sm"]:is(:hover, :focus-visible) .hero-sponsor-arrow-out {
-  translate: 13px -13px;
-}
-
-.hero-sponsor[data-size="sm"]:is(:hover, :focus-visible) .hero-sponsor-arrow-in {
-  translate: 0 0;
-}
+.hero-sponsor[data-size="sm"] .arrow-swap { --arrow-size: 13px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-sponsor-arrow svg {
-    transition: none;
-  }
-
   .hero-sponsor:active {
     scale: none;
   }

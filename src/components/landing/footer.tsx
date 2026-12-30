@@ -1,5 +1,6 @@
 "use client";
 import { r2 } from "@/lib/r2";
+import { repositoryUrl } from "@/lib/repository";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -7,8 +8,6 @@ import { usePathname } from "next/navigation";
 import { friendLinks } from "@/lib/friend-links";
 import { HeroSponsorPill } from "@/components/landing/hero-sponsor-pill";
 import "./footer.css";
-
-const repository = "https://github.com/Atharvsinh-codez/ObsidianUI";
 
 const columns = [
   {
@@ -26,15 +25,15 @@ const columns = [
     title: "Socials",
     links: [
       { title: "X / Twitter", href: "https://x.com/athrix_codes" },
-      { title: "GitHub", href: repository },
+      { title: "GitHub", href: repositoryUrl },
     ],
   },
   {
     title: "Open Source",
     links: [
-      { title: "Source code", href: repository },
-      { title: "MIT license", href: `${repository}/blob/main/LICENSE` },
-      { title: "Report an issue", href: `${repository}/issues` },
+      { title: "Source code", href: repositoryUrl },
+      { title: "MIT license", href: `${repositoryUrl}/blob/main/LICENSE` },
+      { title: "Report an issue", href: `${repositoryUrl}/issues` },
     ],
   },
   {
@@ -66,7 +65,7 @@ export default function Footer() {
   if (pathname === "/docs" || pathname.startsWith("/docs/")) return null;
 
   return (
-    <footer className="site-footer landing-typography">
+    <footer className="landing-typography site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-main">
           <div className="site-footer-brand">

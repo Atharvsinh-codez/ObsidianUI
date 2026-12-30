@@ -24,7 +24,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
     <li className="testimonial-card">
       <figure className="flex h-full flex-col justify-between gap-6">
-        <blockquote className="text-pretty text-base font-medium leading-6 text-foreground sm:text-sm sm:leading-5">
+        <blockquote className="text-base/6 font-medium text-pretty text-foreground sm:text-sm/5">
           <p>{testimonial.quote}</p>
         </blockquote>
         <figcaption className="flex items-center gap-2.5">
@@ -60,7 +60,7 @@ export function TestimonialsMarquee() {
   return (
     <section className="testimonials-section py-16 sm:py-20" aria-labelledby="testimonials-title">
       <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-16">
-        <h2 id="testimonials-title" className="landing-title text-balance text-xl font-semibold sm:text-2xl">
+        <h2 id="testimonials-title" className="landing-title text-xl font-semibold text-balance sm:text-2xl">
           Made for people who love building.
         </h2>
         <p className="landing-copy mt-3 max-w-[65ch] text-base sm:text-sm">
@@ -79,7 +79,7 @@ export function TestimonialsMarquee() {
         >
           {rows.map((row, rowIndex) => (
             <div
-              className="testimonials-row rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40"
+              className="testimonials-row rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-inset"
               key={rowIndex}
               tabIndex={0}
               role="group"

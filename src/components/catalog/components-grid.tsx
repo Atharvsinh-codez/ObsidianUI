@@ -202,23 +202,13 @@ function ShowcaseCard({ component, index }: { component: ShowcaseItem; index: nu
     )
 }
 
-export const ComponentsGrid = ({ featured = false }: { featured?: boolean }) => {
-    const components = featured
-        ? allComponents.filter(component => component.href === '/docs/art-gallery' || component.href === '/docs/hover-img')
-        : allComponents
-
-    if (featured) {
-        return <div className="components-showcase-grid">
-            {components.map((component, index) => <ShowcaseCard key={component.href} component={component} index={index} />)}
-        </div>
-    }
-
+export const ComponentsGrid = () => {
     return <>
         <div className="component-showcase-featured">
-            <ShowcaseCard component={components[0]} index={0} />
+            <ShowcaseCard component={allComponents[0]} index={0} />
         </div>
         <div className="component-showcase-grid">
-            {components.slice(1).map((component, index) => <ShowcaseCard key={component.href} component={component} index={index + 1} />)}
+            {allComponents.slice(1).map((component, index) => <ShowcaseCard key={component.href} component={component} index={index + 1} />)}
         </div>
     </>
 }

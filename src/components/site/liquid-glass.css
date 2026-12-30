@@ -1,0 +1,125 @@
+.liquid-glass {
+  --glass-radius: 28px;
+  --glass-edge: 6px;
+  --glass-blur: 18px;
+  --glass-ink: #17181b;
+  --glass-soft: rgb(23 24 27 / 0.72);
+  --glass-line: rgb(20 24 32 / 0.09);
+  --glass-edge-body: linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(222 232 246 / 0.42) 50%, rgb(255 255 255 / 0.62));
+  --glass-body: linear-gradient(180deg, rgb(255 255 255 / 0.52), rgb(255 255 255 / 0.36) 30%, rgb(255 255 255 / 0.5));
+  --glass-rim: linear-gradient(128deg, #fff, rgb(120 184 255 / 0.75) 14%, rgb(20 24 32 / 0.14) 32%, rgb(20 24 32 / 0.12) 66%, rgb(120 184 255 / 0.7) 86%, #fff);
+  --glass-inner: inset 0 1px 1.5px rgb(255 255 255 / 0.95), inset 0 10px 18px -12px rgb(40 70 120 / 0.2), inset 0 -10px 18px -12px rgb(40 70 120 / 0.16), 0 0 0 0.5px rgb(40 70 120 / 0.12);
+  --glass-shadow: 0 1px 2px rgb(20 24 32 / 0.08), 0 14px 28px -12px rgb(20 24 32 / 0.24);
+
+  position: relative;
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+  color: var(--glass-ink);
+}
+
+.dark .liquid-glass {
+  --glass-ink: #f6f6f7;
+  --glass-soft: rgb(246 246 247 / 0.74);
+  --glass-line: rgb(255 255 255 / 0.1);
+  --glass-edge-body: linear-gradient(180deg, rgb(255 255 255 / 0.17), rgb(255 255 255 / 0.05) 50%, rgb(255 255 255 / 0.13));
+  --glass-body: linear-gradient(180deg, rgb(70 73 82 / 0.5), rgb(34 36 41 / 0.5) 30%, rgb(46 48 55 / 0.5));
+  --glass-rim: linear-gradient(128deg, rgb(255 255 255 / 0.85), rgb(140 196 255 / 0.55) 14%, rgb(255 255 255 / 0.12) 32%, rgb(255 255 255 / 0.1) 66%, rgb(140 196 255 / 0.5) 86%, rgb(255 255 255 / 0.8));
+  --glass-inner: inset 0 1px 1px rgb(255 255 255 / 0.2), inset 0 12px 20px -14px rgb(255 255 255 / 0.3), inset 0 -12px 20px -14px rgb(255 255 255 / 0.16), 0 0 0 0.5px rgb(0 0 0 / 0.5);
+  --glass-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.6), 0 24px 48px -16px rgb(0 0 0 / 0.8);
+}
+
+.liquid-glass > :not(.glass-layer) { position: relative; z-index: 1; }
+
+.glass-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* The thick edge stays almost clear, so what lies behind shows through it brighter and richer. */
+.glass-edge {
+  background: var(--glass-edge-body);
+  backdrop-filter: blur(3px) saturate(1.9) brightness(1.06);
+}
+
+.glass-frost {
+  inset: var(--glass-edge);
+  border-radius: calc(var(--glass-radius) - var(--glass-edge));
+  background: var(--glass-body);
+  box-shadow: var(--glass-inner);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+}
+
+.glass-rim {
+  padding: 1px;
+  background: var(--glass-rim);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* The selected row, shared by both searches. */
+.glass-drop {
+  position: absolute;
+  top: 0;
+  right: var(--drop-inset, 0px);
+  left: var(--drop-inset, 0px);
+  border-radius: 17px;
+  background: linear-gradient(180deg, rgb(30 60 110 / 0.1), rgb(30 60 110 / 0.05));
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.9), inset 0 -1px 1px rgb(255 255 255 / 0.7), 0 0 0 0.5px rgb(20 40 80 / 0.12), 0 4px 10px -4px rgb(20 40 80 / 0.2);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glass-drop[data-shown="true"] { opacity: 1; }
+
+.dark .glass-drop {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.08));
+  box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.42), inset 0 -1px 0.5px rgb(255 255 255 / 0.14), 0 4px 12px -4px rgb(0 0 0 / 0.5);
+}
+
+.glass-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 10px;
+  background: rgb(127 140 160 / 0.13);
+  box-shadow: inset 0 0 0 0.5px var(--glass-line);
+  color: var(--glass-soft);
+}
+
+.glass-icon svg { width: 1rem; height: 1rem; }
+[aria-selected="true"] > .glass-icon { color: var(--glass-ink); }
+
+.glass-match { background: none; color: inherit; text-decoration: underline 1.5px; text-underline-offset: 3px; }
+
+.glass-key {
+  height: 1.5rem;
+  min-width: 1.5rem;
+  border-radius: 7px;
+  padding-inline: 0.375rem;
+  background: rgb(127 140 160 / 0.14);
+  box-shadow: inset 0 0 0 0.5px var(--glass-line), inset 0 1px 0.5px rgb(255 255 255 / 0.2);
+  color: var(--glass-soft);
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glass-drop[data-shown="true"] {
+    transition: transform 380ms linear(0, 0.2 8%, 0.66 20%, 0.98 32%, 1.05 42%, 1.05 50%, 1.01 66%, 1), opacity 150ms ease-out;
+  }
+
+  .glass-icon svg { transition: scale 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+  [aria-selected="true"] > .glass-icon svg { scale: 1.12; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .liquid-glass,
+  .dark .liquid-glass { --glass-body: var(--background); --glass-edge-body: var(--background); --glass-soft: var(--foreground); }
+}
+
+@media (forced-colors: active) {
+  .liquid-glass { border: 1px solid; }
+  .glass-drop { border: 1px solid Highlight; }
+}

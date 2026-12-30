@@ -20,23 +20,7 @@ vi.mock("@/components/ui/avatar", () => ({
   AvatarFallback: ({ children }: { children: ReactNode }) => <span>{children}</span>,
 }));
 
-vi.mock("@/components/landing/herosection", () => ({ HeroSection: () => <div>Landing hero</div> }));
-vi.mock("@/components/landing/landing-faq", () => ({
-  LandingFAQ: () => <section aria-label="Frequently Asked Questions" />,
-}));
-vi.mock("@/components/landing/components-showcase", () => ({
-  ComponentsShowcase: () => <section aria-label="Featured Components" />,
-}));
-vi.mock("@/components/landing/landing-page-grid", () => ({
-  LandingPageGrid: () => <section aria-label="Old component scrolling section" />,
-}));
-vi.mock("@/components/block/smooth-scroll", () => ({
-  SmoothScroll: ({ children }: { children: ReactNode }) => <>{children}</>,
-}));
-vi.mock("@/components/landing/mobile-notification", () => ({ MobileNotification: () => null }));
-
 import { TestimonialsMarquee } from "@/components/landing/testimonials-marquee";
-import HomePage from "@/components/pages/home-page";
 
 describe("landing testimonials marquee", () => {
   let intersection: IntersectionObserverCallback;
@@ -137,15 +121,5 @@ describe("landing testimonials marquee", () => {
     expect(viewport).toHaveAttribute("data-running", "false");
     updateVisibility(true);
     expect(viewport).toHaveAttribute("data-running", "false");
-  });
-
-  it("places the marquee between featured components and the platform sponsors on the homepage", () => {
-    render(<HomePage />);
-    const marquee = screen.getByRole("region", { name: "Made for people who love building." });
-    const featured = screen.getByRole("region", { name: "Featured Components" });
-    const sponsors = screen.getByRole("region", { name: "Platform Sponsors" });
-    expect(featured.compareDocumentPosition(marquee) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(marquee.compareDocumentPosition(sponsors) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.queryByRole("region", { name: "Old component scrolling section" })).not.toBeInTheDocument();
   });
 });
