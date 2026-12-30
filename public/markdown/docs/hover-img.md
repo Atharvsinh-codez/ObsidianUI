@@ -12,15 +12,15 @@ A stunning hover-based image preview component. When users hover over project ti
 import { HoverImg } from '@/components/block/hover-img'
 
 export function Demo() {
-return (
-  <HoverImg
-    projects={[
-      { title: "Shree Krishna", label: "The Supreme Personality of Godhead", imageSrc: "/cdn/hover-img/hover-img-img01-alt.jpg?v=3" },
-      { title: "Radha Krishna", label: "The Divine Couple", imageSrc: "/cdn/hover-img/hover-img-img02.jpg?v=3" },
-      { title: "Divine Love", label: "Eternal Bond", imageSrc: "/cdn/hover-img/hover-img-img03.jpg?v=3" },
-    ]}
-  />
-)
+  return (
+    <HoverImg
+      projects={[
+        { title: "Shree Krishna", label: "The Supreme Personality of Godhead", imageSrc: "/cdn/hover-img/hover-img-img01-alt.jpg?v=3" },
+        { title: "Radha Krishna", label: "The Divine Couple", imageSrc: "/cdn/hover-img/hover-img-img02.jpg?v=3" },
+        { title: "Divine Love", label: "Eternal Bond", imageSrc: "/cdn/hover-img/hover-img-img03.jpg?v=3" },
+      ]}
+    />
+  )
 }
 ```
 

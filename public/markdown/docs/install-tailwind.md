@@ -20,9 +20,9 @@ Create or update your `postcss.config.mjs` file:
 
 ```javascript
 export default {
-plugins: {
-  "@tailwindcss/postcss": {},
-},
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
 };
 ```
 

@@ -14,16 +14,16 @@ The preview starts on August 1 and adds a new bar each day at UTC midnight.
 import { fillStatusDays, StatusBars, useStatusToday } from '@/components/block/status-bars'
 
 const incidents = [
-{ date: '2026-08-19', downtime: 23, incidents: [{ title: 'Registry deploy rolled back', minutes: 23 }] },
-{ date: '2026-09-21', degraded: 6, incidents: [{ title: 'Elevated error rate', minutes: 6 }] },
+  { date: '2026-08-19', downtime: 23, incidents: [{ title: 'Registry deploy rolled back', minutes: 23 }] },
+  { date: '2026-09-21', degraded: 6, incidents: [{ title: 'Elevated error rate', minutes: 6 }] },
 ]
 
 export function Demo() {
-const today = useStatusToday()
-if (!today) return <StatusBars label="Component registry" days={[]} loading />
+  const today = useStatusToday()
+  if (!today) return <StatusBars label="Component registry" days={[]} loading />
 
-const days = fillStatusDays('2026-08-01', today, incidents)
-return <StatusBars label="Component registry" days={days} maxDays={days.length} />
+  const days = fillStatusDays('2026-08-01', today, incidents)
+  return <StatusBars label="Component registry" days={days} maxDays={days.length} />
 }
 ```
 

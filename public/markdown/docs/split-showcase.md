@@ -12,9 +12,9 @@ A split showcase component with two interactive partner cards separated by a dot
 import { SplitShowcase } from '@/components/block/split-showcase'
 
 export function Demo() {
-return (
-  <SplitShowcase />
-)
+  return (
+    <SplitShowcase />
+  )
 }
 ```
 

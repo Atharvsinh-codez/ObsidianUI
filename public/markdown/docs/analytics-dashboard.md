@@ -16,11 +16,11 @@ Open the preview full screen to see the docked details panel. In containers narr
 import { AnalyticsDashboard } from '@/components/block/analytics-dashboard'
 
 export function Demo() {
-return (
-  <div className="h-dvh">
-    <AnalyticsDashboard />
-  </div>
-)
+  return (
+    <div className="h-dvh">
+      <AnalyticsDashboard />
+    </div>
+  )
 }
 ```
 

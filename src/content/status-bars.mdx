@@ -14,18 +14,18 @@ The preview starts on August 1 and adds a new bar each day at UTC midnight.
   component={<div className="flex min-h-[320px] w-full items-center justify-center px-6 pb-8 pt-16 sm:px-10"><StatusBarsPreview className="max-w-[640px]" /></div>}
   code={`import { fillStatusDays, StatusBars, useStatusToday } from '@/components/block/status-bars'
 
-const incidents = [
-  { date: '2026-08-19', downtime: 23, incidents: [{ title: 'Registry deploy rolled back', minutes: 23 }] },
-  { date: '2026-09-21', degraded: 6, incidents: [{ title: 'Elevated error rate', minutes: 6 }] },
-]
+  const incidents = [
+    { date: '2026-08-19', downtime: 23, incidents: [{ title: 'Registry deploy rolled back', minutes: 23 }] },
+    { date: '2026-09-21', degraded: 6, incidents: [{ title: 'Elevated error rate', minutes: 6 }] },
+  ]
 
-export function Demo() {
-  const today = useStatusToday()
-  if (!today) return <StatusBars label="Component registry" days={[]} loading />
+  export function Demo() {
+    const today = useStatusToday()
+    if (!today) return <StatusBars label="Component registry" days={[]} loading />
 
-  const days = fillStatusDays('2026-08-01', today, incidents)
-  return <StatusBars label="Component registry" days={days} maxDays={days.length} />
-}`}
+    const days = fillStatusDays('2026-08-01', today, incidents)
+    return <StatusBars label="Component registry" days={days} maxDays={days.length} />
+  }`}
   previewClassName="p-0 sm:p-0"
 />
 

@@ -12,11 +12,11 @@ An animated text component where each character flips and rotates on hover. Crea
 import FlipText from '@/components/block/flip-text'
 
 export function Demo() {
-return (
-  <FlipText className="text-4xl font-bold">
-    Hover Me
-  </FlipText>
-)
+  return (
+    <FlipText className="text-4xl font-bold">
+      Hover Me
+    </FlipText>
+  )
 }
 ```
 

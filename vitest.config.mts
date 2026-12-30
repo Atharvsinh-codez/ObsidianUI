@@ -12,5 +12,7 @@ export default defineConfig({
     include: ["tests/components/**/*.test.{ts,tsx}"],
     setupFiles: ["./tests/setup.ts"],
     restoreMocks: true,
+    // Node 25 ships its own localStorage, which is empty without a file and hides the jsdom one.
+    execArgv: process.allowedNodeEnvironmentFlags.has("--experimental-webstorage") ? ["--no-experimental-webstorage"] : [],
   },
 });

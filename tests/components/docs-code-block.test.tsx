@@ -21,6 +21,12 @@ describe("standard MDX code block copy", () => {
         await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Copied"));
     });
 
+    it("copies blank lines without the space Nextra adds to keep their height", async () => {
+        render(<DocsCodeBlock data-copy=""><code>{"const a = 1;\n \n  const b = 2;"}</code></DocsCodeBlock>);
+        fireEvent.click(screen.getByRole("button", { name: "Copy code" }));
+        await waitFor(() => expect(navigator.clipboard.writeText).toHaveBeenCalledWith("const a = 1;\n\n  const b = 2;"));
+    });
+
     it("preserves clipboard failure feedback and allows a successful retry", async () => {
         const writeText = vi.fn().mockRejectedValueOnce(new Error("denied")).mockResolvedValue(undefined);
         Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
